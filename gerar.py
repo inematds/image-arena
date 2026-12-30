@@ -13,7 +13,7 @@ O Codex usa a assinatura (codex login), sem chave.
 
 Os 7 geradores correm em paralelo entre si; dentro de cada um é uma imagem por vez, para o tempo ser comparável.
 """
-import argparse, io, json, os, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
+import argparse, hashlib, io, json, os, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
 from pathlib import Path
 from PIL import Image
 
@@ -24,6 +24,19 @@ P = json.loads((RAIZ / "prompts.json").read_text())
 TETO_KIE = 130.0   # créditos por rodada; o Kie para se passar disso
 UA = "image-arena/1.0"
 trava = threading.Lock()
+
+
+def texto(e):
+    """O pedido completo de um estilo: a técnica + a cena."""
+    return e["en"] + " " + P["cena"]
+
+
+def marca(e):
+    """Identifica o pedido. Mudou a cena ou o estilo, muda a marca, e a medida antiga deixa de valer para ele."""
+    return hashlib.sha256(texto(e).encode()).hexdigest()[:12]
+
+
+MARCA = {e["id"]: marca(e) for e in P["estilos"]}
 
 # créditos por imagem na tabela do Kie em 29/12/2026 (1 crédito = US$ 0,005)
 PRECO = {"z-image": 0.8, "muse-2": 1.0, "flux3-klein": 1.6, "minimax-h3": 1.8, "seedream-5-flash": 3.24}
@@ -70,7 +83,7 @@ def http(url, corpo=None, token=None, timeout=60):
 
 
 def grava(motor, estilo, dados, blob=None):
-    m = {"motor": motor, "estilo": estilo, "quando": time.strftime("%Y-%m-%d %H:%M:%S"), **dados}
+    m = {"motor": motor, "estilo": estilo, "pedido": MARCA.get(estilo), "quando": time.strftime("%Y-%m-%d %H:%M:%S"), **dados}
     if blob:
         with Image.open(io.BytesIO(blob)) as im:
             m["largura"], m["altura"], fmt = im.width, im.height, im.format.lower()
@@ -201,7 +214,7 @@ def main():
     if set(pedidos) - set(todos):
         sys.exit(f"gerador desconhecido: {', '.join(sorted(set(pedidos) - set(todos)))}. Opções: codex, agnes, {', '.join(KIE)}")
     MOTORES = []
-    for m in pedidos:
+    for m in dict.fromkeys(pedidos):   # sem repetir: gerador citado duas vezes não cobra em dobro
         motivo = falta(m)
         if motivo:
             print(f"pulando {m}: {motivo}")
@@ -209,7 +222,7 @@ def main():
             MOTORES.append(m)
     if not MOTORES:
         sys.exit("nenhum gerador disponível: instale o Codex ou ponha uma chave no .env")
-    prontos = {(m["motor"], m["estilo"]) for m in lidas() if m["ok"] and not a.refazer}
+    prontos = {(m["motor"], m["estilo"]) for m in lidas() if m["ok"] and m.get("pedido") == MARCA.get(m["estilo"]) and not a.refazer}
     estilos = P["estilos"][:1] if a.teste else P["estilos"]
 
     if a.simular:
@@ -218,7 +231,7 @@ def main():
             n = sum((mt, e["id"]) not in prontos for e in estilos)
             cred = n * PRECO.get(mt, 0)
             total += cred
-            print(f"{mt:17} {n:3} imagem(ns)  " + (f"{cred:6.2f} créditos (US$ {cred * 0.005:.3f})" if mt in KIE else "não usa crédito do Kie" + ("; gasta cota do plano" if mt == "codex-nativo" else "")))
+            print(f"{mt:17} {n:3} imagem(ns)  " + (f"{cred:6.2f} créditos (US$ {cred * 0.005:.3f})" if mt in KIE else "não usa crédito do Kie" + ("; gasta cota do plano" if mt == "codex-nativo" else "")) + ("" if n else "  (já prontas para esta cena)"))
         print(f"total no Kie: {total:.2f} créditos (US$ {total * 0.005:.3f}). Nada foi gerado.")
         return
 
@@ -227,7 +240,7 @@ def main():
             for e in estilos:
                 if (mt, e["id"]) in prontos:
                     continue
-                prompt = e["en"] + " " + P["cena"]
+                prompt = texto(e)
                 try:
                     {"codex-nativo": codex, "agnes": agnes}[mt](e["id"], prompt) if mt in ("codex-nativo", "agnes") else kie(mt, e["id"], prompt)
                 except Exception as x:

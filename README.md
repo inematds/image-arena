@@ -16,7 +16,7 @@ Guia completo: **https://inematds.github.io/image-arena/guia/** · As 70 imagens
 
 ## O resultado de 29/12/2026
 
-| Gerador | Tempo típico | Preço por imagem | Cuidado |
+| Gerador | Tempo típico, se deu certo de primeira | Preço por imagem | Cuidado |
 |---|---|---|---|
 | Codex | 46,7 s | cota da assinatura | não seguiu o formato 16:9 (tela larga) |
 | Agnes | 12,8 s | US$ 0 | fundo de foto no recorte de papel |
@@ -38,7 +38,7 @@ Leia o repositório https://github.com/inematds/image-arena (o README, o prompts
 Depois do meu sim:
 1. Baixe o kit numa pasta minha e rode os testes.
 2. Me pergunte quais geradores eu tenho: Codex (assinatura), Agnes (chave grátis) ou Kie (créditos pagos). Use só os que eu tiver.
-3. Me ajude a trocar a cena e os estilos do prompts.json pelo meu caso. Guarde o medidas.jsonl do exemplo com outro nome.
+3. Me ajude a trocar o título, a cena e os estilos do prompts.json pelo meu caso.
 4. Confira se os modelos e os preços do Kie ainda são os do gerar.py. Rode a simulação e me mostre a conta.
 5. Só com outro sim meu, gere uma imagem por gerador. Se der certo, gere o resto e monte a página.
 Nunca mostre as minhas chaves na tela.
@@ -95,8 +95,7 @@ As chaves também podem vir do ambiente ou do arquivo apontado por `IMAGE_ARENA_
 ### Comandos
 
 ```bash
-python3 -m unittest discover testes      # 9 testes, sem gerar nem gastar
-mv medidas.jsonl medidas-raposa.jsonl    # guarda o exemplo e começa do zero
+python3 -m unittest discover testes      # 11 testes, sem gerar nem gastar
 python3 gerar.py --simular               # quantas imagens e quantos créditos
 python3 gerar.py --teste                 # 1 imagem por gerador
 python3 gerar.py                         # o resto; pula o que já está pronto
@@ -106,7 +105,9 @@ python3 montar.py                        # index.html, mosaico.jpg e resumo.json
 
 O `gerar.py` pula sozinho o gerador sem acesso (sem chave, ou sem o Codex instalado) e avisa. O Codex instalado entra por padrão e gasta a cota do seu plano: para deixá-lo de fora, use `--motor` nos três comandos.
 
-Para usar a sua cena, troque `titulo`, `cena`, `cena_pt` e `estilos` em `prompts.json`. A página usa o título novo e esconde as notas da raposa. Para mostrar as suas, copie a cena nova para `_cena` em `notas.json` e escreva a sua leitura.
+Para usar a sua cena, troque `titulo`, `cena`, `cena_pt` e `estilos` em `prompts.json`. Cada medida guarda a marca do pedido que a gerou: com a cena nova, o programa gera tudo de novo e a página mostra só a sua rodada. Com a mesma cena, o que está pronto não é cobrado outra vez.
+
+As notas da raposa somem quando a rodada muda. Para mostrar as suas, escreva em `notas.json` e use em `_rodada` o código que o `montar.py` imprime.
 
 Os testes conferem também o exemplo da raposa: rode a suíte antes de trocar a cena.
 
@@ -117,7 +118,7 @@ Os testes conferem também o exemplo da raposa: rode a suíte antes de trocar a 
 | `prompts.json` | o título da página, a cena e os estilos (o pedido vai em inglês) |
 | `gerar.py` | pede as imagens, mede tempo e créditos, com trava de 130 créditos por rodada |
 | `montar.py` | monta a página, o mosaico e o resumo |
-| `notas.json` | a leitura visual de cada gerador e as observações; só aparece se `_cena` for igual à cena do `prompts.json` |
+| `notas.json` | a leitura visual de cada gerador e as observações; só aparece se `_rodada` for o código da rodada atual |
 | `medidas.jsonl` | uma linha por imagem; vale a última de cada par gerador + estilo |
 | `grande/`, `mini/` | cópias JPEG usadas pela página (os originais não vão para o repositório) |
 | `guia/` | o guia em PT, EN e ES |

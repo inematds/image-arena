@@ -1,5 +1,5 @@
 """python3 -m unittest discover testes  (não gera imagem nem gasta crédito)"""
-import json, os, re, shutil, subprocess, sys, tempfile, unittest
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -59,12 +59,15 @@ class Arena(unittest.TestCase):
         from PIL import Image
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
-            for a in ("montar.py", "notas.json"):
+            for a in ("montar.py", "gerar.py", "notas.json", "medidas.jsonl"):
                 shutil.copy(RAIZ / a, d)
-            (d / "prompts.json").write_text(json.dumps({"titulo": "O mesmo barco", "cena": "A boat.", "cena_pt": "Um barco.", "estilos": [P["estilos"][0]]}))
+            e = P["estilos"][0]
+            (d / "prompts.json").write_text(json.dumps({"titulo": "O mesmo barco", "cena": "A boat.", "cena_pt": "Um barco.", "estilos": [e]}))
+            pedido = hashlib.sha256((e["en"] + " A boat.").encode()).hexdigest()[:12]
+            linhas = (d / "medidas.jsonl").read_text()   # as medidas da raposa continuam no arquivo e não podem entrar
             (d / "imagens").mkdir()
             Image.new("RGB", (640, 360), "blue").save(d / "imagens/a.png")
-            (d / "medidas.jsonl").write_text(json.dumps({"motor": "agnes", "estilo": "01-foto", "ok": True, "segundos": 9, "segundos_total": 9, "tentativas": 1,
+            (d / "medidas.jsonl").write_text(linhas + json.dumps({"motor": "agnes", "pedido": pedido, "estilo": "01-foto", "ok": True, "segundos": 9, "segundos_total": 9, "tentativas": 1,
                                                          "largura": 640, "altura": 360, "kb": 1, "arquivo": "imagens/a.png"}) + "\n")
             r = subprocess.run([sys.executable, "montar.py"], cwd=d, capture_output=True, text=True, timeout=60)
             self.assertEqual(r.returncode, 0, r.stderr)
@@ -72,6 +75,33 @@ class Arena(unittest.TestCase):
         self.assertIn("O mesmo barco em 1 gerador e 1 estilo", h)
         for velho in ("raposa", "29/12/2026", "MiniMax", "O que vi"):
             self.assertNotIn(velho, h)
+
+    def test_mesma_cena_com_menos_geradores_esconde_as_notas(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            for a in ("montar.py", "gerar.py", "notas.json", "prompts.json"):
+                shutil.copy(RAIZ / a, d)
+            for a in ("grande", "mini"):
+                shutil.copytree(RAIZ / a, d / a)
+            so = [l for l in (RAIZ / "medidas.jsonl").read_text().splitlines() if '"motor": "agnes"' in l]
+            (d / "medidas.jsonl").write_text("\n".join(so) + "\n")
+            r = subprocess.run([sys.executable, "montar.py"], cwd=d, capture_output=True, text=True, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            h = (d / "index.html").read_text()
+        self.assertIn("em 1 gerador e 10 estilos", h)
+        for velho in ("84,4", "O que vi", "Seedream"):
+            self.assertNotIn(velho, h)
+
+    def test_trocar_a_cena_pede_tudo_de_novo_e_repetido_nao_dobra(self):
+        with tempfile.TemporaryDirectory() as d:
+            for a in ("gerar.py", "medidas.jsonl"):
+                shutil.copy(RAIZ / a, d)
+            env = {**os.environ, "KIE_API_KEY": "teste"}
+            roda = lambda: subprocess.run([sys.executable, "gerar.py", "--simular", "--motor", "z-image,z-image"], cwd=d, env=env, capture_output=True, text=True, timeout=30).stdout
+            (Path(d) / "prompts.json").write_text(json.dumps(P))
+            self.assertIn("total no Kie: 0.00", roda())   # mesma cena: nada a pagar
+            (Path(d) / "prompts.json").write_text(json.dumps({**P, "cena": "A boat."}))
+            self.assertIn("total no Kie: 8.00", roda())   # cena nova: 10 imagens, uma vez só
 
     def test_pagina_tem_todas_as_imagens(self):
         h = (RAIZ / "index.html").read_text()

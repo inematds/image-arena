@@ -57,7 +57,7 @@ Conferência: `python3 -m json.tool prompts.json` mostra o arquivo sem erro.
 ### Passo 3: escrever o gerador (🤖 ou cópia)
 
 ```text
-Crie gerar.py em Python, com urllib e Pillow. Para cada gerador e cada estilo: monte "estilo + cena", peça UMA imagem 16:9, meça do envio até o arquivo salvo e grave uma linha em medidas.jsonl na hora. Codex: rode "codex exec" numa pasta temporária, sem OPENAI_API_KEY no ambiente, e copie o arquivo original. Agnes e Kie: leia a chave do ambiente ou do .env e nunca a imprima. Kie: createTask, consulta a cada 1 segundo, baixe na hora e grave creditsConsumed. Desligue a reescrita automática do pedido onde houver a opção. Um gerador não espera o outro, mas dentro de cada um vai uma imagem por vez. Falha entra na tabela como falha, nunca trocada por outro gerador. Pule, com aviso, o gerador sem chave ou sem o Codex instalado. Opções: --simular, --teste, --motor (aceita vários). Ponha um teto de créditos por rodada.
+Crie gerar.py em Python, com urllib e Pillow. Para cada gerador e cada estilo: monte "estilo + cena", peça UMA imagem 16:9, meça do envio até o arquivo salvo e grave uma linha em medidas.jsonl na hora, com uma marca (hash) do texto do pedido. Só pule o que já está pronto se a marca for a mesma. Codex: rode "codex exec" numa pasta temporária, sem OPENAI_API_KEY no ambiente, e copie o arquivo original. Agnes e Kie: leia a chave do ambiente ou do .env e nunca a imprima. Kie: createTask, consulta a cada 1 segundo, baixe na hora e grave creditsConsumed. Desligue a reescrita automática do pedido onde houver a opção. Um gerador não espera o outro, mas dentro de cada um vai uma imagem por vez. Falha entra na tabela como falha, nunca trocada por outro gerador. Pule, com aviso, o gerador sem chave ou sem o Codex instalado. Opções: --simular, --teste, --motor (aceita vários). Ponha um teto de créditos por rodada.
 ```
 
 Conferência: `python3 gerar.py --simular` mostra a conta e termina com `Nada foi gerado.`
@@ -82,12 +82,12 @@ Conferência: `grep -c '"ok": true' medidas.jsonl` → geradores × estilos. Se 
 
 ### Passo 6: olhar e escrever (🧠)
 
-Abra as imagens de um estilo por vez, em tamanho grande, e escreva em `notas.json` uma frase por gerador: o que acertou e o que errou. Copie a cena para `_cena`: sem isso, a página esconde as notas, para não misturar com as de outro teste. É opinião, e a página diz isso.
+Abra as imagens de um estilo por vez, em tamanho grande, e escreva em `notas.json` uma frase por gerador: o que acertou e o que errou. Rode o `montar.py` uma vez e copie para `_rodada` o código que ele imprime: sem isso, a página esconde as notas, para não misturar com as de outro teste. É opinião, e a página diz isso.
 
 ### Passo 7: montar a página (🤖 ou cópia, depois ⚙️)
 
 ```text
-Crie montar.py: leia medidas.jsonl (vale a última linha de cada gerador + estilo), calcule mediana, mínimo e máximo do tempo e o custo real, mostre a espera total quando houve um segundo pedido, faça cópias JPEG grandes e pequenas, e monte index.html com a tabela, as imagens agrupadas por estilo e clique para ampliar. Mostre cada imagem inteira, sem cortar nem esticar. Faça também mosaico.jpg.
+Crie montar.py: leia medidas.jsonl (só as linhas com a marca da cena atual; vale a última de cada gerador + estilo), calcule mediana, mínimo e máximo do tempo e o custo real, mostre a espera total quando houve um segundo pedido, faça cópias JPEG grandes e pequenas, e monte index.html com a tabela, as imagens agrupadas por estilo e clique para ampliar. Mostre cada imagem inteira, sem cortar nem esticar. Faça também mosaico.jpg.
 ```
 
 ```bash
@@ -108,4 +108,4 @@ Conferência: abra o `index.html` no computador e no celular.
 
 ## 6. Repetir quando mudar
 
-Preço, fila e modelos mudam rápido. Para repetir, confira a tabela do Kie, atualize `KIE` e `PRECO` em `gerar.py`, renomeie o `medidas.jsonl` e volte ao passo 4.
+Preço, fila e modelos mudam rápido. Para repetir, confira a tabela do Kie, atualize `KIE` e `PRECO` em `gerar.py` e volte ao passo 4 com a opção `--refazer`, que gera de novo a mesma cena.
