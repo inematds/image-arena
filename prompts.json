@@ -1,0 +1,16 @@
+{
+  "cena": "A red fox wearing a mustard yellow scarf sits at a small round wooden table beside a large cafe window, seen in three-quarter view, both front paws around a steaming white ceramic cup. Behind the glass, a rainy city street at dusk with soft reflections of car lights. Medium shot, the fox is the clear hero of the frame, exactly one fox with one tail. Plain unmarked cup, plain walls, wordless scene.",
+  "cena_pt": "Uma raposa vermelha de cachecol amarelo-mostarda, sentada a uma mesinha redonda de madeira ao lado da janela de um café, com as patas em volta de uma xícara branca fumegante. Atrás do vidro, rua molhada ao anoitecer.",
+  "estilos": [
+    {"id": "01-foto", "nome": "Foto realista", "en": "Photorealistic wildlife portrait photograph, 85mm lens, shallow depth of field, natural fur detail, crisp studio-quality light."},
+    {"id": "02-3d", "nome": "Animação 3D", "en": "Polished 3D animated feature film render, rounded shapes, expressive character, soft global illumination, vivid clean colors."},
+    {"id": "03-aquarela", "nome": "Aquarela", "en": "Loose watercolor painting on cold-press paper, visible pigment blooms, wet edges, white paper showing through, delicate ink lines."},
+    {"id": "04-anime", "nome": "Anime", "en": "Hand-painted Japanese anime film still, clean line art, cel shading, richly painted background, gentle atmospheric light."},
+    {"id": "05-oleo", "nome": "Óleo", "en": "Impressionist oil painting on canvas, thick impasto brushstrokes, broken color, strong complementary blues and oranges."},
+    {"id": "06-pixel", "nome": "Pixel art", "en": "16-bit pixel art game scene, crisp square pixels, limited 32-color palette, dithering, no anti-aliasing."},
+    {"id": "07-papel", "nome": "Recorte de papel", "en": "Layered paper cut-out diorama, colored cardstock with visible edges and fibers, stacked depth, real soft shadows between layers."},
+    {"id": "08-cyberpunk", "nome": "Cyberpunk", "en": "Cyberpunk cinematic concept art, magenta and cyan neon light, wet reflections, volumetric haze, high contrast. The fox keeps its natural red-orange fur."},
+    {"id": "09-xilogravura", "nome": "Xilogravura japonesa", "en": "Traditional Japanese ukiyo-e woodblock print, flat color areas, bold black contour lines, visible wood grain, indigo and vermilion palette."},
+    {"id": "10-massinha", "nome": "Massinha", "en": "Stop-motion claymation still, handmade plasticine figure with visible fingerprints, miniature set, practical tabletop lighting."}
+  ]
+}

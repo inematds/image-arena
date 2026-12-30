@@ -1,0 +1,150 @@
+[
+ {
+  "motor": "codex-nativo",
+  "nome": "Codex",
+  "modelo": "image_gen via gpt-6.2-sol",
+  "ok": 10,
+  "pedidas": 10,
+  "mediana": 46.74133479595184,
+  "min": 41.49047613143921,
+  "max": 55.786529541015625,
+  "creditos": 0,
+  "kie": false,
+  "usd_img": 0.0,
+  "usd_10": 0.0,
+  "tam": "1536×1024",
+  "tams": [
+   "1312×1199",
+   "1536×1024"
+  ],
+  "kb": 2801,
+  "repeticoes": 0,
+  "tokens": 202025
+ },
+ {
+  "motor": "agnes",
+  "nome": "Agnes",
+  "modelo": "agnes-image-2.1-flash",
+  "ok": 10,
+  "pedidas": 10,
+  "mediana": 12.797971606254578,
+  "min": 10.425208806991577,
+  "max": 18.41444969177246,
+  "creditos": 0,
+  "kie": false,
+  "usd_img": 0.0,
+  "usd_10": 0.0,
+  "tam": "1312×736",
+  "tams": [
+   "1312×736"
+  ],
+  "kb": 1556,
+  "repeticoes": 0,
+  "tokens": 0
+ },
+ {
+  "motor": "z-image",
+  "nome": "Z-Image",
+  "modelo": "Kie · z-image",
+  "ok": 10,
+  "pedidas": 10,
+  "mediana": 8.646540522575378,
+  "min": 7.753607988357544,
+  "max": 18.32941770553589,
+  "creditos": 8.0,
+  "kie": true,
+  "usd_img": 0.004,
+  "usd_10": 0.04,
+  "tam": "1280×720",
+  "tams": [
+   "1280×720"
+  ],
+  "kb": 1119,
+  "repeticoes": 0,
+  "tokens": 0
+ },
+ {
+  "motor": "muse-2",
+  "nome": "Muse Image 2.0",
+  "modelo": "Kie · muse/image-2-0",
+  "ok": 10,
+  "pedidas": 10,
+  "mediana": 37.08012390136719,
+  "min": 27.70195508003235,
+  "max": 53.368282079696655,
+  "creditos": 10.0,
+  "kie": true,
+  "usd_img": 0.005,
+  "usd_10": 0.05,
+  "tam": "1376×768",
+  "tams": [
+   "1376×768"
+  ],
+  "kb": 395,
+  "repeticoes": 1,
+  "tokens": 0
+ },
+ {
+  "motor": "flux3-klein",
+  "nome": "Flux 3 Klein",
+  "modelo": "Kie · flux-3/klein, 1K",
+  "ok": 10,
+  "pedidas": 10,
+  "mediana": 18.413156270980835,
+  "min": 17.00512194633484,
+  "max": 61.413636445999146,
+  "creditos": 16.0,
+  "kie": true,
+  "usd_img": 0.008,
+  "usd_10": 0.08,
+  "tam": "1360×768",
+  "tams": [
+   "1360×768"
+  ],
+  "kb": 1703,
+  "repeticoes": 0,
+  "tokens": 0
+ },
+ {
+  "motor": "minimax-h3",
+  "nome": "MiniMax H3",
+  "modelo": "Kie · minimax-h3, 1K",
+  "ok": 10,
+  "pedidas": 10,
+  "mediana": 5.518128156661987,
+  "min": 5.147366285324097,
+  "max": 41.53721737861633,
+  "creditos": 18.0,
+  "kie": true,
+  "usd_img": 0.009,
+  "usd_10": 0.09,
+  "tam": "1360×768",
+  "tams": [
+   "1360×768"
+  ],
+  "kb": 3061,
+  "repeticoes": 0,
+  "tokens": 0
+ },
+ {
+  "motor": "seedream-5-flash",
+  "nome": "Seedream 5 Flash",
+  "modelo": "Kie · seedream/5-flash, 1K",
+  "ok": 10,
+  "pedidas": 10,
+  "mediana": 18.09200084209442,
+  "min": 15.6500985622406,
+  "max": 19.797624588012695,
+  "creditos": 32.400000000000006,
+  "kie": true,
+  "usd_img": 0.016200000000000003,
+  "usd_10": 0.16200000000000003,
+  "tam": "1424×800",
+  "tams": [
+   "1424×800"
+  ],
+  "kb": 2144,
+  "repeticoes": 1,
+  "tokens": 0
+ }
+]
