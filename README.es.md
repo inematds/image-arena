@@ -6,7 +6,7 @@
 
 ## Qué es
 
-Solo descubres si un generador de imágenes te sirve después de gastar tiempo o dinero en él. Image Arena muestra el mismo zorro pedido a **7 generadores**, en **10 estilos**, con el tiempo y el precio de cada uno. Es para quien crea imágenes con IA para publicaciones, clases o negocios y no sabe en qué generador gastar. Para comparar, basta con abrir la página. Para repetir la prueba con tu escena, necesitas Python y acceso a al menos uno de los generadores.
+Solo descubres si un generador de imágenes te sirve después de gastar tiempo o dinero en él. Image Arena muestra el mismo zorro pedido a **7 generadores**, en **10 estilos**, con el tiempo y el precio de cada uno. Es para quienes crean imágenes con IA para publicaciones, clases o negocios y no saben en qué generador gastar. Para comparar, basta con abrir la página. Para repetir la prueba con tu propia escena, necesitas Python y acceso a por lo menos uno de los generadores.
 
 ## 📖 Guía de uso
 
@@ -16,17 +16,17 @@ Guía completa: **https://inematds.github.io/image-arena/guia/es/** · Las 70 im
 
 ## El resultado del 29/12/2026
 
-| Generador | Tiempo típico | Precio por imagen | Cuidado |
+| Generador | Tiempo del pedido que funcionó | Precio por imagen | Cuidado |
 |---|---|---|---|
-| Codex | 46,7 s | cuota de la suscripción | no respetó el formato 16:9 |
-| Agnes | 12,8 s | US$ 0 | fondo de foto en el recorte de papel |
+| Codex | 46,7 s | cuota de la suscripción | no respetó el formato 16:9 (pantalla ancha) |
+| Agnes | 12,8 s | US$ 0 | fondo fotográfico en el recorte de papel |
 | Z-Image (Kie) | 8,6 s | US$ 0,0040 | calle demasiado clara |
 | Muse Image 2.0 (Kie) | 37,1 s | US$ 0,0050 | agrega objetos |
 | Flux 3 Klein (Kie) | 18,4 s | US$ 0,0080 | colores apagados |
 | MiniMax H3 (Kie) | 5,5 s | US$ 0,0090 | a veces deforma |
 | Seedream 5 Flash (Kie) | 18,1 s | US$ 0,0162 | el más caro de los cinco |
 
-El tiempo típico es la mediana de 10 imágenes. Es una medición de un solo día, con una imagen por estilo. La columna "Cuidado" es la opinión de quien las miró, no una calificación.
+El tiempo es la mediana de 10 imágenes, desde el pedido que funcionó hasta el archivo guardado. Dos imágenes necesitaron un segundo pedido y la espera total fue mayor: 95,2 s en el anime de Muse y 45,2 s en la animación 3D de Seedream. Los cinco de Kie son los más baratos para pedir una imagen a la vez. Es una medición de un solo día, con una imagen por estilo. La columna "Cuidado" es la opinión de quien las miró, no una calificación.
 
 ## Pídeselo a tu IA
 
@@ -37,11 +37,11 @@ Lee el repositorio https://github.com/inematds/image-arena (el README, el prompt
 
 Después de mi sí:
 1. Descarga el kit en una carpeta mía y ejecuta las pruebas.
-2. Pregúntame qué generadores tengo: Codex (suscripción), Agnes (clave gratuita) o Kie (créditos pagados). Usa solo los que yo tenga.
-3. Ayúdame a cambiar la escena y los estilos de prompts.json por mi caso. Guarda el medidas.jsonl del ejemplo con otro nombre.
-4. Comprueba si los modelos y los precios de Kie siguen siendo los de gerar.py. Ejecuta la simulación y muéstrame la cuenta.
-5. Solo con otro sí mío, genera una imagen por generador. Si sale bien, genera el resto y arma la página.
-Nunca muestres mis claves en pantalla.
+2. Pregúntame qué generadores tengo: Codex (suscripción), Agnes (clave gratis) o Kie (créditos pagados). Usa solo los que yo tenga.
+3. Ayúdame a cambiar el título, la escena y los estilos del prompts.json según mi caso.
+4. Verifica si los modelos y los precios de Kie siguen siendo los del gerar.py. Ejecuta la simulación y muéstrame la cuenta.
+5. Solo con otro sí mío, genera una imagen por generador. Si funciona, genera el resto y arma la página.
+Nunca muestres mis claves en la pantalla.
 ```
 
 ## Cuánto cuesta
@@ -50,7 +50,7 @@ La guía, las 70 imágenes y el kit son gratis. Solo gastas si quieres repetir l
 
 ## Qué incluye el kit
 
-Este kit sirve para que elijas un generador de imágenes viendo el resultado, el tiempo y el precio, sin adivinar. Para eso, recibes:
+Este kit te sirve para elegir un generador de imágenes viendo el resultado, el tiempo y el precio, sin adivinar. Para eso, recibes:
 
 **La comparación lista**
 
@@ -71,10 +71,10 @@ Este kit sirve para que elijas un generador de imágenes viendo el resultado, el
 
 ### Requisitos previos
 
-- Python 3.10 o más reciente y la biblioteca Pillow (`pip install pillow`).
-- Al menos un generador: Codex CLI con sesión iniciada en la suscripción (`codex login`), clave de Agnes o clave de Kie.ai con créditos.
-- Fuente DejaVu Sans Bold para los rótulos del mosaico (ya viene en la mayoría de las distribuciones de Linux).
-- Probado en Linux, el 29/12/2026.
+- Python 3.12 o más reciente y la biblioteca Pillow (`pip install pillow`).
+- Por lo menos un generador: Codex CLI con sesión iniciada en la suscripción (`codex login`), clave de Agnes o clave de Kie.ai con créditos.
+- Fuente DejaVu Sans Bold para las etiquetas del mosaico (ya viene en la mayoría de las distribuciones de Linux).
+- Probado en Linux, con Python 3.12, el 29/12/2026.
 
 ### Descargar y configurar
 
@@ -83,7 +83,7 @@ git clone https://github.com/inematds/image-arena.git
 cd image-arena
 ```
 
-Crea un archivo `.env` en la carpeta (ya está en `.gitignore`) solo con las claves que tengas:
+Crea un archivo `.env` en la carpeta (ya está en el `.gitignore`) solo con las claves que tengas:
 
 ```bash
 KIE_API_KEY=tu-clave
@@ -95,30 +95,35 @@ Las claves también pueden venir del entorno o del archivo indicado por `IMAGE_A
 ### Comandos
 
 ```bash
-python3 -m unittest discover testes      # 7 pruebas, sin generar ni gastar
-mv medidas.jsonl medidas-raposa.jsonl    # guarda el ejemplo y empieza desde cero
+python3 -m unittest discover testes      # 13 pruebas, sin generar ni gastar
 python3 gerar.py --simular               # cuántas imágenes y cuántos créditos
 python3 gerar.py --teste                 # 1 imagen por generador
 python3 gerar.py                         # el resto; omite lo que ya está listo
-python3 gerar.py --motor z-image         # solo un generador
-python3 montar.py                        # index.html, mosaico.jpg y resumo.json
+python3 gerar.py --motor codex,z-image   # solo los que elijas
+python3 montar.py                        # index.html, mosaico.jpg y resumo.json (acepta --motor)
 ```
 
-La prueba `test_simular_nao_grava_nada` y la `test_pagina_tem_todas_as_imagens` verifican el ejemplo del zorro: ejecuta la batería de pruebas antes de cambiar la escena.
+El `gerar.py` omite por sí solo el generador sin acceso (sin clave, o sin Codex instalado) y avisa. Si Codex está instalado, se incluye de forma predeterminada y gasta la cuota de tu plan: para dejarlo fuera, usa la misma opción `--motor` en la simulación, en la prueba, en la generación y en el `montar.py`.
+
+Para usar tu escena, cambia `titulo`, `cena`, `cena_pt` y `estilos` en `prompts.json`. Cada medición guarda la marca del pedido que la generó: con la escena nueva, el programa genera todo de nuevo y la página muestra solo tu ronda. Con la misma escena, lo que está listo no se cobra otra vez.
+
+Las notas del zorro desaparecen cuando cambia la ronda. Para mostrar las tuyas, escríbelas en `notas.json` y usa en `_rodada` el código que imprime el `montar.py`.
+
+Las pruebas también verifican el ejemplo del zorro: ejecuta la batería antes de cambiar la escena.
 
 ### Archivos
 
 | Archivo | Qué es |
 |---|---|
-| `prompts.json` | la escena y los estilos, en inglés |
-| `gerar.py` | pide las imágenes, mide tiempo y créditos, con un tope de 130 créditos por ejecución |
+| `prompts.json` | el título de la página, la escena y los estilos (el pedido va en inglés) |
+| `gerar.py` | pide las imágenes, mide tiempo y créditos, con un tope de 130 créditos por ronda |
 | `montar.py` | arma la página, el mosaico y el resumen |
-| `notas.json` | la lectura visual de cada generador y las observaciones de la tabla |
+| `notas.json` | la lectura visual de cada generador y las observaciones; solo aparece si `_rodada` es el código de la ronda actual |
 | `medidas.jsonl` | una línea por imagen; vale la última de cada par generador + estilo |
 | `grande/`, `mini/` | copias JPEG usadas por la página (los originales no van al repositorio) |
 | `guia/` | la guía en PT, EN y ES |
 
-En `medidas.jsonl`, el motor `codex` es una primera ejecución, fuera de la comparación, porque el pedido mencionaba un tamaño. Las líneas `sonda*` son pruebas de formato de Codex. La ejecución que vale es `codex-nativo`.
+En `medidas.jsonl`, el motor `codex` es una primera ronda, fuera de la comparación, porque el pedido mencionaba un tamaño. Las líneas `sonda*` son pruebas de formato de Codex. La ronda que vale es `codex-nativo`.
 
 ### Dónde se cambia el modelo
 

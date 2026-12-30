@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Lê medidas.jsonl + imagens/ e monta index.html, mosaico.jpg e resumo.json.
 
+  python3 montar.py                        todos os geradores com imagem desta cena
+  python3 montar.py --motor codex,z-image  só os escolhidos
+
 Sem a pasta imagens/ (ela não vai para o repositório), usa as cópias que já estão em grande/ e mini/."""
-import hashlib, html, json, statistics as st, sys
+import argparse, hashlib, html, json, statistics as st, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-from gerar import MARCA
+from gerar import MARCA, copia, escolhe, pronta
 
 RAIZ = Path(__file__).resolve().parent
 P = json.loads((RAIZ / "prompts.json").read_text())
@@ -15,16 +18,20 @@ MOTORES = [("codex-nativo", "Codex", "image_gen via gpt-6.2-sol"), ("agnes", "Ag
            ("z-image", "Z-Image", "Kie · z-image"), ("muse-2", "Muse Image 2.0", "Kie · muse/image-2-0"),
            ("flux3-klein", "Flux 3 Klein", "Kie · flux-3/klein, 1K"), ("minimax-h3", "MiniMax H3", "Kie · minimax-h3, 1K"),
            ("seedream-5-flash", "Seedream 5 Flash", "Kie · seedream/5-flash, 1K")]
+ap = argparse.ArgumentParser()
+ap.add_argument("--motor", help="só estes geradores, separados por vírgula")
+ESCOLHIDOS = escolhe(ap.parse_args().motor)
+MOTORES = [m for m in MOTORES if m[0] in ESCOLHIDOS]
 NOME = {m: n for m, n, _ in MOTORES}
 br = lambda x, c=1: f"{x:,.{c}f}".replace(",", "·").replace(".", ",").replace("·", ".")
 
 med = {}
 for l in (RAIZ / "medidas.jsonl").read_text().splitlines():
     m = json.loads(l)
-    if m.get("pedido") == MARCA.get(m["estilo"], "-"):   # só medidas desta cena e destes estilos
+    if m["motor"] in NOME and (pronta(m) or (not m["ok"] and m.get("pedido") == MARCA.get(m["estilo"], "-"))):   # só desta cena
         med[(m["motor"], m["estilo"])] = m   # vale a última
 # as notas falam de imagens que alguém olhou: qualquer medida diferente é outra rodada e elas somem
-RODADA = hashlib.sha256(json.dumps(sorted((k, m.get("quando")) for k, m in med.items() if k[0] in NOME)).encode()).hexdigest()[:12]
+RODADA = hashlib.sha256(json.dumps(sorted((k, m.get("quando")) for k, m in med.items())).encode()).hexdigest()[:12]
 if NOTAS and NOTAS.get("_rodada") != RODADA:
     print(f'notas.json é de outra rodada e ficou fora da página. Escreveu as suas? Ponha "_rodada": "{RODADA}"')
     NOTAS = {}
@@ -50,9 +57,9 @@ for mt, nome, modelo in MOTORES:
             continue
         with Image.open(RAIZ / m["arquivo"]) as im:
             im = im.convert("RGB")
-            im.save(RAIZ / "grande" / f"{mt}-{m['estilo']}.jpg", quality=88)
+            im.save(RAIZ / "grande" / copia(mt, m["estilo"]), quality=88)
             im.thumbnail((640, 640), Image.LANCZOS)
-            im.save(RAIZ / "mini" / f"{mt}-{m['estilo']}.jpg", quality=80)
+            im.save(RAIZ / "mini" / copia(mt, m["estilo"]), quality=80)
 (RAIZ / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1))
 
 if not resumo:
@@ -70,7 +77,7 @@ d = ImageDraw.Draw(o)
 for c, r in enumerate(resumo):
     d.text((L + c * W + 10, 12), r["nome"], font=fonte(20), fill="#FACC15")
     for i, e in enumerate(P["estilos"]):
-        f = RAIZ / "mini" / f"{r['motor']}-{e['id']}.jpg"
+        f = RAIZ / "mini" / copia(r["motor"], e["id"])
         if med.get((r["motor"], e["id"]), {}).get("ok"):
             with Image.open(f) as im:
                 o.paste(ImageOps.pad(im, (W - 6, H - 6), Image.LANCZOS, color="#0c0c10"), (L + c * W + 3, T + i * H + 3))
@@ -89,7 +96,7 @@ for r in resumo:
     dez = f"US$ {br(r['usd_10'], 3)}" if r["kie"] else "—" if r["motor"] == "codex-nativo" else "US$ 0"
     linhas += (f"<tr><th scope=row>{x(r['nome'])}<small>{x(r['modelo'])}</small></th>"
                f"<td data-l='Tempo do pedido que deu certo'><b>{br(r['mediana'])} s</b><i style='--p:{r['mediana'] / maxs * 100:.0f}%'></i></td>"
-               f"<td data-l='Do mais rápido ao mais lento'>{br(r['min'])} a {br(r['max'])} s</td><td data-l='Custo por imagem'>{custo}</td><td data-l='Custo total'>{dez}</td><td data-l='Tamanho'>{' e '.join(r['tams'])}</td>"
+               f"<td data-l='Pedido mais rápido e mais lento'>{br(r['min'])} a {br(r['max'])} s</td><td data-l='Custo por imagem'>{custo}</td><td data-l='Custo total'>{dez}</td><td data-l='Tamanho'>{' e '.join(r['tams'])}</td>"
                f"<td data-l='Geradas'>{r['ok']} de {len(P['estilos'])}{'<small>1 pedido repetido</small>' if r['repeticoes'] == 1 else '<small>%d pedidos repetidos</small>' % r['repeticoes'] if r['repeticoes'] else ''}</td>{'<td class=nota>' + x(NOTAS.get(r['motor'], '')) + '</td>' if NOTAS else ''}</tr>")
 secoes = ""
 for e in P["estilos"]:
@@ -97,7 +104,7 @@ for e in P["estilos"]:
     for r in resumo:
         m = med.get((r["motor"], e["id"]))
         if m and m["ok"]:
-            n = f"{r['motor']}-{e['id']}.jpg"
+            n = copia(r["motor"], e["id"])
             figs += (f"<figure><button data-g='grande/{n}' data-t='{x(r['nome'])} · {x(e['nome'])} · {tempo(m)}'>"
                      f"<img src='mini/{n}' alt='{x(e['nome'])} gerada por {x(r['nome'])}' loading=lazy width=640 height=360></button>"
                      f"<figcaption>{x(r['nome'])}<span>{tempo(m)}</span></figcaption></figure>")
@@ -132,7 +139,7 @@ dialog{{border:0;padding:0;background:transparent;max-width:96vw;color:var(--ink
 <nav class=topo><a href="https://inema.club">INEMA.CLUB</a><a href="guia/">Guia: qual gerador usar</a><a href="https://github.com/inematds/image-arena">GitHub</a></nav>
 <h1>{x(titulo)}</h1>
 <p class=sub>{total} imagens. Em cada estilo, todos receberam o mesmo pedido, em formato 16:9 (tela larga). A reescrita automática do texto foi desligada nos geradores que têm essa opção. Cena: {x(P['cena_pt'])}</p>
-<h2>Tempo e custo</h2><div class=rola><table><thead><tr><th>Gerador<th>Tempo do pedido que deu certo (mediana)<th>Do mais rápido ao mais lento<th>Custo por imagem<th>Custo total<th>Tamanho<th>Geradas{'<th>O que vi nas imagens' if NOTAS else ''}</tr></thead><tbody>{linhas}</tbody></table></div>
+<h2>Tempo e custo</h2><div class=rola><table><thead><tr><th>Gerador<th>Tempo do pedido que deu certo (mediana)<th>Pedido mais rápido e mais lento<th>Custo por imagem<th>Custo total<th>Tamanho<th>Geradas{'<th>O que vi nas imagens' if NOTAS else ''}</tr></thead><tbody>{linhas}</tbody></table></div>
 <ul>{obs}</ul>
 <h2>Mosaico</h2><p class=sub>Clique em uma imagem para ampliar. As setas do teclado passam para a próxima.</p>{secoes}
 </main><dialog><img alt=""><div class=barra><span></span><div><button data-d=-1>Anterior</button> <button data-d=1>Próxima</button> <button data-f>Fechar</button></div></div></dialog>

@@ -619,7 +619,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">Quanto tempo demora?</h3>
-<p class="resposta"><b>De 5 segundos a cerca de 1 minuto, quando o pedido dá certo.</b> O MiniMax foi o mais rápido quando fez várias imagens seguidas. Na primeira imagem, o Z-Image chegou antes. O Codex é o mais demorado, porque uma IA lê o seu pedido antes de desenhar.</p>
+<p class="resposta"><b>De 5 segundos a cerca de 1 minuto, quando o pedido dá certo.</b> O MiniMax foi o mais rápido quando fez várias imagens seguidas. Na primeira imagem, o Z-Image chegou antes. O Codex é o mais demorado, porque uma IA lê o seu pedido antes de desenhar. Se um pedido falha e é refeito, a espera cresce: uma imagem da Muse levou 95 segundos.</p>
 </div><figure><img alt="Sete fotos correndo numa pista, com uma delas bem na frente" height="505" loading="lazy" src="assets/parte-2.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>A primeira ou uma série? Veja quem chega antes</h4>
@@ -661,14 +661,14 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </article>
 
 <div class="lado"><h3>Os 7 geradores lado a lado</h3>
-<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Gerador</th><th>Preço por imagem</th><th>Tempo típico, se deu certo de primeira</th><th>Combina com</th><th>Cuidado</th></tr></thead><tbody>
-<tr><th>Codex</th><td data-c="Preço por imagem">cota do plano</td><td data-c="Tempo típico">46,7 s</td><td data-c="Combina com">personagem com expressão</td><td data-c="Cuidado">não seguiu o formato de tela larga</td></tr>
-<tr><th>Agnes</th><td data-c="Preço por imagem">US$ 0</td><td data-c="Tempo típico">12,8 s</td><td data-c="Combina com">não gastar nada</td><td data-c="Cuidado">fundo de foto no recorte de papel</td></tr>
-<tr><th>Z-Image</th><td data-c="Preço por imagem">US$ 0,0040</td><td data-c="Tempo típico">8,6 s</td><td data-c="Combina com">pixel art e volume</td><td data-c="Cuidado">rua clara demais</td></tr>
-<tr><th>Muse Image 2.0</th><td data-c="Preço por imagem">US$ 0,0050</td><td data-c="Tempo típico">37,1 s</td><td data-c="Combina com">cena rica, com luz bonita</td><td data-c="Cuidado">acrescenta objetos</td></tr>
-<tr><th>Flux 3 Klein</th><td data-c="Preço por imagem">US$ 0,0080</td><td data-c="Tempo típico">18,4 s</td><td data-c="Combina com">cena simples e direta</td><td data-c="Cuidado">cores apagadas</td></tr>
-<tr><th>MiniMax H3</th><td data-c="Preço por imagem">US$ 0,0090</td><td data-c="Tempo típico">5,5 s</td><td data-c="Combina com">séries com pressa</td><td data-c="Cuidado">às vezes deforma</td></tr>
-<tr><th>Seedream 5 Flash</th><td data-c="Preço por imagem">US$ 0,0162</td><td data-c="Tempo típico">18,1 s</td><td data-c="Combina com">resultado constante</td><td data-c="Cuidado">o mais caro dos cinco</td></tr>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Gerador</th><th>Preço por imagem</th><th>Tempo do pedido que deu certo</th><th>Combina com</th><th>Cuidado</th></tr></thead><tbody>
+<tr><th>Codex</th><td data-c="Preço por imagem">cota do plano</td><td data-c="Tempo do pedido que deu certo">46,7 s</td><td data-c="Combina com">personagem com expressão</td><td data-c="Cuidado">não seguiu o formato de tela larga</td></tr>
+<tr><th>Agnes</th><td data-c="Preço por imagem">US$ 0</td><td data-c="Tempo do pedido que deu certo">12,8 s</td><td data-c="Combina com">não gastar nada</td><td data-c="Cuidado">fundo de foto no recorte de papel</td></tr>
+<tr><th>Z-Image</th><td data-c="Preço por imagem">US$ 0,0040</td><td data-c="Tempo do pedido que deu certo">8,6 s</td><td data-c="Combina com">pixel art e volume</td><td data-c="Cuidado">rua clara demais</td></tr>
+<tr><th>Muse Image 2.0</th><td data-c="Preço por imagem">US$ 0,0050</td><td data-c="Tempo do pedido que deu certo">37,1 s</td><td data-c="Combina com">cena rica, com luz bonita</td><td data-c="Cuidado">acrescenta objetos</td></tr>
+<tr><th>Flux 3 Klein</th><td data-c="Preço por imagem">US$ 0,0080</td><td data-c="Tempo do pedido que deu certo">18,4 s</td><td data-c="Combina com">cena simples e direta</td><td data-c="Cuidado">cores apagadas</td></tr>
+<tr><th>MiniMax H3</th><td data-c="Preço por imagem">US$ 0,0090</td><td data-c="Tempo do pedido que deu certo">5,5 s</td><td data-c="Combina com">séries com pressa</td><td data-c="Cuidado">às vezes deforma</td></tr>
+<tr><th>Seedream 5 Flash</th><td data-c="Preço por imagem">US$ 0,0162</td><td data-c="Tempo do pedido que deu certo">18,1 s</td><td data-c="Combina com">resultado constante</td><td data-c="Cuidado">o mais caro dos cinco</td></tr>
 </tbody></table></div></div>
 </div></section>
 
@@ -733,7 +733,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="duas">
 <div class="bloco"><h3>Você precisa de</h3>
 <ul class="lista sim">
-<li><div><strong>Um computador com Python 3.10 ou mais novo</strong><span>É a linguagem do kit. A sua IA instala com o seu sim. Testado em Linux, em 29/12/2026.</span></div></li>
+<li><div><strong>Um computador com Python 3.12 ou mais novo</strong><span>É a linguagem do kit. A sua IA instala com o seu sim. Testado em Linux, com Python 3.12, em 29/12/2026.</span></div></li>
 <li><div><strong>O Claude Code ou o Codex</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, pedindo licença.</span></div></li>
 <li><div><strong>Acesso a pelo menos um gerador</strong><span>Codex pela assinatura, chave da Agnes ou créditos do Kie. A chave é uma senha que o site do serviço dá a você.</span></div></li>
 </ul></div>
@@ -810,7 +810,7 @@ Nunca mostre as minhas chaves na tela.</pre>
 <div class="numeros">
 <div class="numero"><b>70 de 70</b><span>imagens entregues. Duas precisaram de um segundo pedido, sem cobrança a mais.</span></div>
 <div class="numero"><b>US$ 0,42</b><span>foi o gasto com as 50 imagens do Kie: 84,4 créditos. O saldo confirmou o desconto.</span></div>
-<div class="numero"><b>5,5 s</b><span>foi o tempo típico do MiniMax, o mais rápido. O do Codex, o mais demorado, foi 46,7 s.</span></div>
+<div class="numero"><b>5,5 s</b><span>foi o tempo típico do MiniMax, o mais rápido, contando o pedido que deu certo. O do Codex, o mais demorado, foi 46,7 s.</span></div>
 <div class="numero"><b>4 vezes</b><span>é a distância de preço entre o mais barato e o mais caro dos cinco do Kie.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Fontes: medidas do kit, imagem por imagem, e a <a href="https://kie.ai/pricing" target="_blank" rel="noopener">tabela de preços do Kie</a>, lida em 29/12/2026. Tempo típico é a mediana: metade das imagens saiu antes, metade depois.</p>

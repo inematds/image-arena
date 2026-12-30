@@ -92,10 +92,40 @@ class Arena(unittest.TestCase):
         for velho in ("84,4", "O que vi", "Seedream"):
             self.assertNotIn(velho, h)
 
+    def test_voltar_a_uma_cena_nao_mostra_a_imagem_de_outra(self):
+        nomes = set()
+        for cena in ("A boat.", "A tree."):
+            with tempfile.TemporaryDirectory() as d:
+                shutil.copy(RAIZ / "gerar.py", d)
+                (Path(d) / "prompts.json").write_text(json.dumps({**P, "cena": cena}))
+                nomes.add(subprocess.run([sys.executable, "-c", "import gerar; print(gerar.copia('agnes', '01-foto'))"], cwd=d, capture_output=True, text=True).stdout)
+        self.assertEqual(len(nomes), 2)
+        velho = dict(os.environ)
+        with tempfile.TemporaryDirectory() as d:   # medida desta cena, mas sem a imagem: não conta como pronta
+            for a in ("gerar.py", "prompts.json", "medidas.jsonl"):
+                shutil.copy(RAIZ / a, d)
+            r = subprocess.run([sys.executable, "gerar.py", "--simular", "--motor", "z-image"], cwd=d, env={**velho, "KIE_API_KEY": "teste"}, capture_output=True, text=True)
+        self.assertIn("total no Kie: 8.00", r.stdout)
+
+    def test_montar_so_os_escolhidos(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            for a in ("montar.py", "gerar.py", "notas.json", "prompts.json", "medidas.jsonl"):
+                shutil.copy(RAIZ / a, d)
+            for a in ("grande", "mini"):
+                shutil.copytree(RAIZ / a, d / a)
+            r = subprocess.run([sys.executable, "montar.py", "--motor", "codex,agnes"], cwd=d, capture_output=True, text=True, timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            h = (d / "index.html").read_text()
+        self.assertIn("em 2 geradores e 10 estilos", h)
+        for velho in ("84,4", "O que vi", "Seedream"):
+            self.assertNotIn(velho, h)
+
     def test_trocar_a_cena_pede_tudo_de_novo_e_repetido_nao_dobra(self):
         with tempfile.TemporaryDirectory() as d:
             for a in ("gerar.py", "medidas.jsonl"):
                 shutil.copy(RAIZ / a, d)
+            shutil.copytree(RAIZ / "grande", Path(d) / "grande")
             env = {**os.environ, "KIE_API_KEY": "teste"}
             roda = lambda: subprocess.run([sys.executable, "gerar.py", "--simular", "--motor", "z-image,z-image"], cwd=d, env=env, capture_output=True, text=True, timeout=30).stdout
             (Path(d) / "prompts.json").write_text(json.dumps(P))

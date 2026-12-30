@@ -14,7 +14,7 @@ prompts.json ──> gerar.py ──> Codex (assinatura)  ─┐
 
 ## 2. Antes de começar
 
-- Python 3.10 ou mais novo e Pillow (`pip install pillow`).
+- Python 3.12 ou mais novo e Pillow (`pip install pillow`).
 - Pelo menos um gerador: Codex CLI com assinatura, chave da Agnes ou chave do Kie com créditos.
 - Custo: só o Kie cobra por imagem. O exemplo inteiro custou 84,4 créditos (US$ 0,42) em 29/12/2026.
 
@@ -57,7 +57,7 @@ Conferência: `python3 -m json.tool prompts.json` mostra o arquivo sem erro.
 ### Passo 3: escrever o gerador (🤖 ou cópia)
 
 ```text
-Crie gerar.py em Python, com urllib e Pillow. Para cada gerador e cada estilo: monte "estilo + cena", peça UMA imagem 16:9, meça do envio até o arquivo salvo e grave uma linha em medidas.jsonl na hora, com uma marca (hash) do texto do pedido. Só pule o que já está pronto se a marca for a mesma. Codex: rode "codex exec" numa pasta temporária, sem OPENAI_API_KEY no ambiente, e copie o arquivo original. Agnes e Kie: leia a chave do ambiente ou do .env e nunca a imprima. Kie: createTask, consulta a cada 1 segundo, baixe na hora e grave creditsConsumed. Desligue a reescrita automática do pedido onde houver a opção. Um gerador não espera o outro, mas dentro de cada um vai uma imagem por vez. Falha entra na tabela como falha, nunca trocada por outro gerador. Pule, com aviso, o gerador sem chave ou sem o Codex instalado. Opções: --simular, --teste, --motor (aceita vários). Ponha um teto de créditos por rodada.
+Crie gerar.py em Python, com urllib e Pillow. Para cada gerador e cada estilo: monte "estilo + cena", peça UMA imagem 16:9, meça do envio até o arquivo salvo e grave uma linha em medidas.jsonl na hora, com uma marca (hash) do texto do pedido. Só pule o que já está pronto se a marca for a mesma e a imagem existir. Ponha a marca no nome dos arquivos, para uma cena não apagar a outra. Codex: rode "codex exec" numa pasta temporária, sem OPENAI_API_KEY no ambiente, e copie o arquivo original. Agnes e Kie: leia a chave do ambiente ou do .env e nunca a imprima. Kie: createTask, consulta a cada 1 segundo, baixe na hora e grave creditsConsumed. Desligue a reescrita automática do pedido onde houver a opção. Um gerador não espera o outro, mas dentro de cada um vai uma imagem por vez. Falha entra na tabela como falha, nunca trocada por outro gerador. Pule, com aviso, o gerador sem chave ou sem o Codex instalado. Opções: --simular, --teste, --motor (aceita vários). Ponha um teto de créditos por rodada.
 ```
 
 Conferência: `python3 gerar.py --simular` mostra a conta e termina com `Nada foi gerado.`
@@ -68,7 +68,7 @@ Conferência: `python3 gerar.py --simular` mostra a conta e termina com `Nada fo
 python3 gerar.py --teste
 ```
 
-Para usar só alguns, repita a mesma opção nos três comandos, por exemplo `--motor codex,z-image`.
+Para usar só alguns, repita a mesma opção em todos os comandos, inclusive no `montar.py`, por exemplo `--motor codex,z-image`.
 
 Conferência: uma linha `ok` por gerador. Abra as imagens e olhe o tamanho: um gerador pode ignorar o 16:9.
 

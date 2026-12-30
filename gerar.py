@@ -38,6 +38,26 @@ def marca(e):
 
 MARCA = {e["id"]: marca(e) for e in P["estilos"]}
 
+
+def copia(motor, estilo):
+    """Nome das cópias em grande/ e mini/. Leva a marca do pedido: uma cena nunca apaga a imagem de outra."""
+    return f"{motor}-{estilo}-{MARCA[estilo]}.jpg"
+
+
+def escolhe(lista):
+    """--motor codex,z-image -> nomes internos, sem repetir (gerador citado duas vezes não cobra em dobro)."""
+    todos = ["codex-nativo", "agnes", *KIE]
+    pedidos = ["codex-nativo" if m.strip() == "codex" else m.strip() for m in lista.split(",")] if lista else todos
+    if set(pedidos) - set(todos):
+        sys.exit(f"gerador desconhecido: {', '.join(sorted(set(pedidos) - set(todos)))}. Opções: codex, agnes, {', '.join(KIE)}")
+    return list(dict.fromkeys(pedidos))
+
+
+def pronta(m):
+    """A medida vale se é desta cena e a imagem dela ainda existe."""
+    return bool(m["ok"] and m["estilo"] in MARCA and m.get("pedido") == MARCA[m["estilo"]]
+                and ((RAIZ / m["arquivo"]).exists() or (RAIZ / "grande" / copia(m["motor"], m["estilo"])).exists()))
+
 # créditos por imagem na tabela do Kie em 29/12/2026 (1 crédito = US$ 0,005)
 PRECO = {"z-image": 0.8, "muse-2": 1.0, "flux3-klein": 1.6, "minimax-h3": 1.8, "seedream-5-flash": 3.24}
 KIE = {  # id local -> (model, parâmetros além de prompt e aspect_ratio)
@@ -89,7 +109,7 @@ def grava(motor, estilo, dados, blob=None):
             m["largura"], m["altura"], fmt = im.width, im.height, im.format.lower()
         d = IMGS / motor
         d.mkdir(parents=True, exist_ok=True)
-        arq = d / f"{estilo}.{'jpg' if fmt == 'jpeg' else fmt}"
+        arq = d / f"{estilo}-{MARCA.get(estilo, 'teste')}.{'jpg' if fmt == 'jpeg' else fmt}"
         arq.write_bytes(blob)
         m["arquivo"], m["kb"], m["ok"] = str(arq.relative_to(RAIZ)), len(blob) // 1024, True
     else:
@@ -209,12 +229,8 @@ def main():
     ap.add_argument("--motor", help="só este gerador, ou vários separados por vírgula")
     ap.add_argument("--refazer", action="store_true", help="gera de novo o que já está pronto (vale a última medida)")
     a = ap.parse_args()
-    todos = ["codex-nativo", "agnes", *KIE]
-    pedidos = ["codex-nativo" if m.strip() == "codex" else m.strip() for m in a.motor.split(",")] if a.motor else todos
-    if set(pedidos) - set(todos):
-        sys.exit(f"gerador desconhecido: {', '.join(sorted(set(pedidos) - set(todos)))}. Opções: codex, agnes, {', '.join(KIE)}")
     MOTORES = []
-    for m in dict.fromkeys(pedidos):   # sem repetir: gerador citado duas vezes não cobra em dobro
+    for m in escolhe(a.motor):
         motivo = falta(m)
         if motivo:
             print(f"pulando {m}: {motivo}")
@@ -222,7 +238,7 @@ def main():
             MOTORES.append(m)
     if not MOTORES:
         sys.exit("nenhum gerador disponível: instale o Codex ou ponha uma chave no .env")
-    prontos = {(m["motor"], m["estilo"]) for m in lidas() if m["ok"] and m.get("pedido") == MARCA.get(m["estilo"]) and not a.refazer}
+    prontos = {(m["motor"], m["estilo"]) for m in lidas() if pronta(m) and not a.refazer}
     estilos = P["estilos"][:1] if a.teste else P["estilos"]
 
     if a.simular:

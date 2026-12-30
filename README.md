@@ -16,7 +16,7 @@ Guia completo: **https://inematds.github.io/image-arena/guia/** · As 70 imagens
 
 ## O resultado de 29/12/2026
 
-| Gerador | Tempo típico, se deu certo de primeira | Preço por imagem | Cuidado |
+| Gerador | Tempo do pedido que deu certo | Preço por imagem | Cuidado |
 |---|---|---|---|
 | Codex | 46,7 s | cota da assinatura | não seguiu o formato 16:9 (tela larga) |
 | Agnes | 12,8 s | US$ 0 | fundo de foto no recorte de papel |
@@ -26,7 +26,7 @@ Guia completo: **https://inematds.github.io/image-arena/guia/** · As 70 imagens
 | MiniMax H3 (Kie) | 5,5 s | US$ 0,0090 | às vezes deforma |
 | Seedream 5 Flash (Kie) | 18,1 s | US$ 0,0162 | o mais caro dos cinco |
 
-Tempo típico é a mediana de 10 imagens, do pedido que deu certo até o arquivo salvo. Duas imagens precisaram de um segundo pedido e a espera total foi maior: 95,2 s no anime da Muse e 45,2 s na animação 3D do Seedream. Os cinco do Kie são os mais baratos para pedir uma imagem por vez. É uma medição de um dia só, com uma imagem por estilo. A coluna "Cuidado" é opinião de quem olhou, não nota.
+O tempo é a mediana de 10 imagens, do pedido que deu certo até o arquivo salvo. Duas imagens precisaram de um segundo pedido e a espera total foi maior: 95,2 s no anime da Muse e 45,2 s na animação 3D do Seedream. Os cinco do Kie são os mais baratos para pedir uma imagem por vez. É uma medição de um dia só, com uma imagem por estilo. A coluna "Cuidado" é opinião de quem olhou, não nota.
 
 ## Peça para a sua IA
 
@@ -71,10 +71,10 @@ Este kit serve para você escolher um gerador de imagem vendo o resultado, o tem
 
 ### Pré-requisitos
 
-- Python 3.10 ou mais novo e a biblioteca Pillow (`pip install pillow`).
+- Python 3.12 ou mais novo e a biblioteca Pillow (`pip install pillow`).
 - Pelo menos um gerador: Codex CLI com login na assinatura (`codex login`), chave da Agnes ou chave do Kie.ai com créditos.
 - Fonte DejaVu Sans Bold para os rótulos do mosaico (já vem na maioria dos Linux).
-- Testado em Linux, em 29/12/2026.
+- Testado em Linux, com Python 3.12, em 29/12/2026.
 
 ### Baixar e configurar
 
@@ -95,15 +95,15 @@ As chaves também podem vir do ambiente ou do arquivo apontado por `IMAGE_ARENA_
 ### Comandos
 
 ```bash
-python3 -m unittest discover testes      # 11 testes, sem gerar nem gastar
+python3 -m unittest discover testes      # 13 testes, sem gerar nem gastar
 python3 gerar.py --simular               # quantas imagens e quantos créditos
 python3 gerar.py --teste                 # 1 imagem por gerador
 python3 gerar.py                         # o resto; pula o que já está pronto
 python3 gerar.py --motor codex,z-image   # só os que você escolher
-python3 montar.py                        # index.html, mosaico.jpg e resumo.json
+python3 montar.py                        # index.html, mosaico.jpg e resumo.json (aceita --motor)
 ```
 
-O `gerar.py` pula sozinho o gerador sem acesso (sem chave, ou sem o Codex instalado) e avisa. O Codex instalado entra por padrão e gasta a cota do seu plano: para deixá-lo de fora, use `--motor` nos três comandos.
+O `gerar.py` pula sozinho o gerador sem acesso (sem chave, ou sem o Codex instalado) e avisa. O Codex instalado entra por padrão e gasta a cota do seu plano: para deixá-lo de fora, use a mesma opção `--motor` na simulação, no teste, na geração e no `montar.py`.
 
 Para usar a sua cena, troque `titulo`, `cena`, `cena_pt` e `estilos` em `prompts.json`. Cada medida guarda a marca do pedido que a gerou: com a cena nova, o programa gera tudo de novo e a página mostra só a sua rodada. Com a mesma cena, o que está pronto não é cobrado outra vez.
 
