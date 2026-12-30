@@ -1,4 +1,5 @@
 {
+  "_cena": "A red fox wearing a mustard yellow scarf sits at a small round wooden table beside a large cafe window, seen in three-quarter view, both front paws around a steaming white ceramic cup. Behind the glass, a rainy city street at dusk with soft reflections of car lights. Medium shot, the fox is the clear hero of the frame, exactly one fox with one tail. Plain unmarked cup, plain walls, wordless scene.",
   "codex-nativo": "Estilos bem marcados e raposa expressiva. Repete quase a mesma composição nos 10 e não entregou o 16:9 pedido.",
   "agnes": "Obedece bem à cena e ao formato. No recorte de papel, o fundo ficou com cara de foto (o Flux e o Z-Image também).",
   "z-image": "O pixel art com os quadrados mais visíveis. A rua sai clara, com pouco clima de anoitecer.",
@@ -7,11 +8,12 @@
   "minimax-h3": "O mais rápido depois de engrenar. Oscila: a raposa de massinha saiu com focinho e orelhas esticados.",
   "seedream-5-flash": "Constante e fiel nos 10 estilos, sem surpresas. É o mais caro dos cinco do Kie.",
   "_observacoes": [
-    "Tempo: do envio do pedido até o arquivo baixado, uma imagem por vez em cada gerador. No Codex, inclui o trabalho do agente, e 9 das 10 rodaram junto com outra fila do Codex. As que rodaram sozinhas levaram de 47 a 59 s, então a fila dupla não deixou o tempo pior.",
+    "Tempo: do envio do pedido que deu certo até o arquivo salvo, uma imagem por vez em cada gerador. Duas imagens precisaram de um segundo pedido e a espera total foi maior: 95,2 s no anime da Muse e 45,2 s na animação 3D do Seedream. No Codex, inclui o trabalho do agente, e 9 das 10 rodaram junto com outra fila do Codex. As que rodaram sozinhas levaram de 47 a 59 s, então a fila dupla não deixou o tempo pior.",
     "Fila do Kie: as duas primeiras do MiniMax levaram cerca de 40 s e a primeira do Flux levou 61 s; as seguintes foram bem mais rápidas. É uma medição de um único dia.",
+    "Cota do Codex: os tokens são o uso registrado por ele, 87% em cache. O teste não mostra quanto isso desconta da cota do plano.",
     "Formato do Codex: nove imagens saíram em 3:2 (1536×1024) e a de óleo em 1312×1199. Em três testes extras, pedindo 1672×941 por escrito, os tamanhos se repetiram.",
     "Custo do Kie: créditos realmente descontados, a US$ 0,005 cada. As 50 imagens gastaram 84,4 créditos (US$ 0,42), e o saldo foi de 476 para 391,6. As duas tentativas que falharam (Muse e Seedream, uma cada) não foram cobradas.",
-    "Escolha dos cinco: os menores preços por pedido de texto para imagem na tabela do Kie em 29/12/2026. O Grok Imagine ficou de fora porque só vende 2 imagens por 4 créditos; por imagem sairia a 2 créditos, menos que o Seedream (3,24).",
+    "Escolha dos cinco: os mais baratos do Kie em 29/12/2026 para pedir uma imagem por vez. O Grok Imagine ficou de fora porque só vende 2 imagens por 4 créditos; por imagem sairia a 2 créditos, menos que o Seedream (3,24).",
     "A coluna “O que vi nas imagens” é uma avaliação visual do Claude, com uma imagem por estilo. Não é uma nota medida."
   ]
 }

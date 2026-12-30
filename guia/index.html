@@ -487,6 +487,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 .lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
 
 /* desenhos deste guia */
+#passos .passo .vai{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
 .lab .conta,.lab .barras{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
 .lab .conta li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
 .lab .barras li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.2em;gap:12px;align-items:center}
@@ -523,8 +524,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <figure class="f2"><img alt="Banner do Image Arena: a mesma cena em sete geradores de imagem" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
-<a class="btn" href="#comecar">Copiar o pedido e começar</a>
-<a class="btn ghost" href="https://inematds.github.io/image-arena/">Ver as 70 imagens</a>
+<a class="btn" href="#parte-3">Comparar as imagens agora</a>
+<a class="btn ghost" href="#comecar">Copiar o pedido e testar a minha cena</a>
 </div>
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis para ver e comparar, sem instalar nada.</span></li>
@@ -532,7 +533,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>As 50 imagens dos cinco modelos pagos custaram US$ 0,42 no total.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Duas versões da mesma montanha, lado a lado, no palco de uma arena" height="733" src="assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="A mesma raposa em foto e em pixel art, em dois quadros no palco de uma arena" height="733" src="assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main id="conteudo">
@@ -545,7 +546,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li>a tabela com o tempo e o preço que cada gerador teve de verdade;</li>
 <li>o programa que repete o teste com a sua cena e mostra a conta antes de gastar.</li>
 </ul>
-<p class="mut">Os sete são o Codex, a Agnes e os cinco modelos mais baratos que encontramos no Kie.ai em 29/12/2026.</p>
+<p class="mut">Os sete são o Codex, a Agnes e os cinco mais baratos do Kie.ai para pedir uma imagem por vez, em 29/12/2026.</p>
 <h2 style="margin-top:44px">O que é um gerador de imagem</h2>
 <p class="sub">É uma IA que transforma um texto em imagem. Você descreve a cena, ela desenha. O texto que você escreve se chama prompt. O mesmo prompt dá uma imagem diferente em cada gerador, e é isso que este guia mostra.</p>
 <p class="analogia"><b>Como no dia a dia:</b> pedir o mesmo bolo em sete padarias. A receita que você leva é igual. O sabor, o preço e a espera mudam.</p>
@@ -573,12 +574,12 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <header><span class="n">1</span><h3>Decida o que pesa mais</h3></header>
 <div class="quem"><span class="tag">Você</span><p>Preço, tempo ou estilo. Se vai fazer muitas imagens, comece pelo preço.</p></div>
 <p class="porque"><span>Por quê</span> Nenhum dos sete ganhou nas três coisas.</p>
-<a class="ir" href="#parte-1">Fazer agora: ver a conta na parte 1</a></article>
+<a class="vai" href="#parte-1">Fazer agora: ver a conta na parte 1</a></article>
 <article class="passo">
 <header><span class="n">2</span><h3>Compare no seu estilo</h3></header>
 <div class="quem"><span class="tag">Você</span><p>Abre o estilo que usa no trabalho e olha as sete imagens juntas.</p></div>
 <p class="porque"><span>Por quê</span> Quem vai bem na foto pode ir mal na massinha.</p>
-<a class="ir" href="#parte-3">Fazer agora: comparar na parte 3</a></article>
+<a class="vai" href="#parte-3">Fazer agora: comparar na parte 3</a></article>
 <article class="passo">
 <header><span class="n">3</span><h3>Teste com a sua cena</h3></header>
 <div class="quem"><span class="tag">A IA</span><p>Troca a raposa pela sua cena e mostra quanto vai custar.</p></div>
@@ -605,12 +606,12 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">Saiba o preço antes de gerar</h4></div>
-<ol class="faz"><li><div><h5>Você pede à IA</h5><p>“Rode a simulação do Image Arena e me diga quanto vai custar. Não gere nada ainda.”</p></div><div><h5>Aparece</h5><p>A conta por gerador e, no fim, <code>total no Kie: 84.40 créditos (US$ 0.422). Nada foi gerado.</code> Esse é o total para as 10 imagens em todos; o seu depende de quantas faltam.</p></div><div><h5>Se der errado</h5><p>Se o total vier zerado, as imagens do exemplo ainda estão na pasta. Peça à IA para guardar as medidas antigas com outro nome.</p></div></li></ol>
+<ol class="faz"><li><div><h5>Você pede à IA</h5><p>“Rode a simulação do Image Arena e me diga quanto vai custar. Não gere nada ainda.”</p></div><div><h5>Aparece</h5><p>A conta por gerador e, no fim, <code>total no Kie: 84.40 créditos (US$ 0.422). Nada foi gerado.</code> Esse é o total para as 10 imagens em todos; o seu depende de quantas faltam.</p></div><div><h5>Se der errado</h5><p>Zero é normal se você só usa Codex ou Agnes. Se algum gerador mostrar <code>0 imagem(ns)</code>, as medidas do exemplo ainda estão na pasta: peça à IA para guardá-las com outro nome.</p></div></li></ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Ana precisa de 1.000 imagens simples para um catálogo e quer gastar pouco. Por onde ela começa?</p>
 <div class="ops"><button type="button" data-q="O Seedream custou cerca de quatro vezes o Z-Image em cada imagem.">Pelo Seedream, que foi constante</button><button type="button" data-q="ok|Certo. Com muita imagem, o preço por unidade é o que mais pesa.">Pela Agnes ou pelo Z-Image</button><button type="button" data-q="O Codex não cobra por imagem, mas 1.000 imagens gastam muita cota e muito tempo.">Pelo Codex, que não cobra</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Mais fundo</h4><details><summary>O que é um crédito do Kie?</summary><p>O Kie.ai é um serviço que reúne modelos de várias empresas. Você compra créditos e cada imagem desconta alguns. Em 29/12/2026, cada crédito valia US$ 0,005. O teste inteiro gastou 84,4 créditos.</p></details><details><summary>Pagou por imagem que falhou?</summary><p>Não. Dois pedidos falharam, um na Muse e um no Seedream. O programa pediu de novo e as falhas não foram cobradas.</p></details><details><summary>Quanto da cota o Codex usa?</summary><p>Cerca de 202 mil tokens por imagem no nosso teste. Token é o pedaço de texto que a IA lê e escreve. Quase tudo veio do cache, que é texto já lido antes.</p></details></div>
+<div class="fundo"><h4>Mais fundo</h4><details><summary>O que é um crédito do Kie?</summary><p>O Kie.ai é um serviço que reúne modelos de várias empresas. Você compra créditos e cada imagem desconta alguns. Em 29/12/2026, cada crédito valia US$ 0,005. O teste inteiro gastou 84,4 créditos.</p></details><details><summary>Pagou por imagem que falhou?</summary><p>Não. Dois pedidos falharam, um na Muse e um no Seedream. O programa pediu de novo e as falhas não foram cobradas.</p></details><details><summary>Quanto da cota o Codex usa?</summary><p>O teste não mostra. O Codex registrou cerca de 202 mil tokens por imagem, quase tudo em cache. Token é o pedaço de texto que a IA lê e escreve; cache é texto que ela já tinha lido. Quanto isso desconta do seu plano, só o painel do Codex diz.</p></details></div>
 <p class="analogia"><b>Como no dia a dia:</b> comprar uma fruta ou a caixa. Para uma, você escolhe a mais bonita. Para a caixa, você olha o preço do quilo.</p>
 <p class="guarde"><span>Guarde isto</span> Pouca imagem: escolha pelo resultado. Muita imagem: escolha pelo preço.</p>
 </article>
@@ -618,21 +619,21 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">Quanto tempo demora?</h3>
-<p class="resposta"><b>De 5 segundos a quase 1 minuto.</b> O MiniMax foi o mais rápido quando fez várias imagens seguidas. Para uma imagem só, o Z-Image chegou antes. O Codex é o mais demorado, porque uma IA lê o seu pedido antes de desenhar.</p>
+<p class="resposta"><b>De 5 segundos a quase 1 minuto.</b> O MiniMax foi o mais rápido quando fez várias imagens seguidas. Na primeira imagem, o Z-Image chegou antes. O Codex é o mais demorado, porque uma IA lê o seu pedido antes de desenhar.</p>
 </div><figure><img alt="Sete fotos correndo numa pista, com uma delas bem na frente" height="505" loading="lazy" src="assets/parte-2.jpg" width="900"></figure></div>
 <div class="lab">
-<h4>Uma imagem ou uma série? Veja quem chega antes</h4>
-<div class="ops" data-grupo role="group" aria-label="Quantas imagens você vai pedir"><button type="button" data-ver="uma">Só uma imagem</button><button type="button" data-ver="serie">Uma série</button></div>
-<div aria-live="polite"><div class="cx" data-caso="uma"><h5>Só uma imagem: o Z-Image chegou primeiro</h5><ul class=barras><li><span>Z-Image</span><i style="--p:13%"></i><b>7,9 s</b></li><li><span>Agnes</span><i style="--p:21%"></i><b>12,8 s</b></li><li><span>Seedream 5 Flash</span><i style="--p:26%"></i><b>15,8 s</b></li><li><span>Muse Image 2.0</span><i style="--p:58%"></i><b>35,6 s</b></li><li><span>MiniMax H3</span><i style="--p:68%"></i><b>41,5 s</b></li><li><span>Codex</span><i style="--p:69%"></i><b>42,1 s</b></li><li><span>Flux 3 Klein</span><i style="--p:100%"></i><b>61,4 s</b></li></ul><p>É o tempo da primeira imagem de cada um. O Flux e o MiniMax demoraram para engrenar.</p></div><div class="cx" data-caso="serie"><h5>Uma série: o MiniMax passou todo mundo</h5><ul class=barras><li><span>MiniMax H3</span><i style="--p:9%"></i><b>5,3 s</b></li><li><span>Z-Image</span><i style="--p:17%"></i><b>10,5 s</b></li><li><span>Agnes</span><i style="--p:20%"></i><b>12,4 s</b></li><li><span>Flux 3 Klein</span><i style="--p:29%"></i><b>18,0 s</b></li><li><span>Seedream 5 Flash</span><i style="--p:30%"></i><b>18,6 s</b></li><li><span>Muse Image 2.0</span><i style="--p:60%"></i><b>37,0 s</b></li><li><span>Codex</span><i style="--p:78%"></i><b>48,0 s</b></li></ul><p>É o tempo típico da terceira à décima imagem, pedidas uma depois da outra.</p></div></div>
+<h4>A primeira ou uma série? Veja quem chega antes</h4>
+<div class="ops" data-grupo role="group" aria-label="Quantas imagens você vai pedir"><button type="button" data-ver="uma">A primeira imagem</button><button type="button" data-ver="serie">Uma série</button></div>
+<div aria-live="polite"><div class="cx" data-caso="uma"><h5>A primeira do teste: o Z-Image chegou antes</h5><ul class=barras><li><span>Z-Image</span><i style="--p:13%"></i><b>7,9 s</b></li><li><span>Agnes</span><i style="--p:21%"></i><b>12,8 s</b></li><li><span>Seedream 5 Flash</span><i style="--p:26%"></i><b>15,8 s</b></li><li><span>Muse Image 2.0</span><i style="--p:58%"></i><b>35,6 s</b></li><li><span>MiniMax H3</span><i style="--p:68%"></i><b>41,5 s</b></li><li><span>Codex</span><i style="--p:69%"></i><b>42,1 s</b></li><li><span>Flux 3 Klein</span><i style="--p:100%"></i><b>61,4 s</b></li></ul><p>É a foto realista, a primeira que cada um fez. O Flux e o MiniMax demoraram para engrenar.</p></div><div class="cx" data-caso="serie"><h5>Uma série: o MiniMax passou todo mundo</h5><ul class=barras><li><span>MiniMax H3</span><i style="--p:9%"></i><b>5,3 s</b></li><li><span>Z-Image</span><i style="--p:17%"></i><b>10,5 s</b></li><li><span>Agnes</span><i style="--p:20%"></i><b>12,4 s</b></li><li><span>Flux 3 Klein</span><i style="--p:29%"></i><b>18,0 s</b></li><li><span>Seedream 5 Flash</span><i style="--p:30%"></i><b>18,6 s</b></li><li><span>Muse Image 2.0</span><i style="--p:60%"></i><b>37,1 s</b></li><li><span>Codex</span><i style="--p:78%"></i><b>47,9 s</b></li></ul><p>É o tempo típico da terceira à décima imagem, pedidas uma depois da outra.</p></div></div>
 </div>
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">Meça o tempo com a sua internet</h4></div>
 <ol class="faz"><li><div><h5>Você pede à IA</h5><p>“Rode o teste do Image Arena com uma imagem por gerador e me mostre o tempo de cada um.”</p></div><div><h5>Aparece</h5><p>Uma linha por imagem, com o nome do gerador, o estilo e os segundos. Exemplo real: <code>ok    z-image 01-foto 7.9s 0.8</code>. O último número são os créditos.</p></div><div><h5>Se der errado</h5><p>Se aparecer <code>FALHA</code>, leia o fim da linha. <code>chave KIE_API_KEY não encontrada</code> quer dizer que falta a sua chave do Kie.</p></div></li></ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
 <p>Beto vai pedir 30 imagens de uma vez ao MiniMax. A primeira levou 40 segundos. O que ele faz?</p>
-<div class="ops"><button type="button" data-q="A demora foi só no começo. Da terceira em diante, foram cerca de 5 segundos.">Troca de gerador na hora</button><button type="button" data-q="Pedir de novo gasta crédito outra vez e não acelera a fila.">Cancela e pede tudo de novo</button><button type="button" data-q="ok|Certo. No teste, as duas primeiras demoraram e as outras saíram em cerca de 5 segundos.">Espera as próximas antes de decidir</button></div>
+<div class="ops"><button type="button" data-q="A demora foi só no começo. Da terceira em diante, foram cerca de 5 segundos.">Troca de gerador agora</button><button type="button" data-q="Pedir de novo gasta crédito outra vez e não acelera a fila.">Cancela e pede de novo</button><button type="button" data-q="ok|Certo. No teste, as duas primeiras demoraram e as outras saíram em cerca de 5 segundos.">Espera sair a terceira</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Mais fundo</h4><details><summary>Por que a primeira demorou?</summary><p>O teste não mostra a causa. O mais provável é a fila do serviço ou o modelo sendo carregado. O tempo muda conforme o dia e a hora.</p></details><details><summary>Como o tempo foi medido?</summary><p>Do envio do pedido até o arquivo salvo no computador, com uma imagem por vez em cada gerador. Os sete trabalharam ao mesmo tempo.</p></details><details><summary>O tempo do Codex é justo?</summary><p>Ele inclui o trabalho da IA que recebe o pedido e guarda o arquivo. Nove das dez rodaram junto com outra fila do próprio Codex. As que rodaram sozinhas levaram de 47 a 59 segundos.</p></details></div>
+<div class="fundo"><h4>Mais fundo</h4><details><summary>Por que a primeira demorou?</summary><p>O teste não mostra a causa. O mais provável é a fila do serviço ou o modelo sendo carregado. O tempo muda conforme o dia e a hora.</p></details><details><summary>Como o tempo foi medido?</summary><p>Do envio do pedido que deu certo até o arquivo salvo, com uma imagem por vez em cada gerador. Duas imagens precisaram de um segundo pedido, e aí a espera foi maior: 95 segundos no anime da Muse e 45 na animação 3D do Seedream.</p></details><details><summary>O tempo do Codex é justo?</summary><p>Ele inclui o trabalho da IA que recebe o pedido e guarda o arquivo. Nove das dez rodaram junto com outra fila do próprio Codex. As que rodaram sozinhas levaram de 47 a 59 segundos.</p></details></div>
 <p class="analogia"><b>Como no dia a dia:</b> o forno da padaria. O primeiro pão espera o forno esquentar. Do segundo em diante, sai um atrás do outro.</p>
 <p class="guarde"><span>Guarde isto</span> Não julgue um gerador pelo tempo da primeira imagem.</p>
 </article>
@@ -654,14 +655,14 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p>Carla quer um personagem em pixel art para um jogo. O que ela olha primeiro?</p>
 <div class="ops"><button type="button" data-q="ok|Certo. No estilo que ela precisa, a diferença entre os sete aparece na hora.">As sete imagens em pixel art</button><button type="button" data-q="O preço ajuda a desempatar, mas não mostra se o desenho serve.">A tabela de preços</button><button type="button" data-q="Quem faz a melhor foto pode errar no pixel art.">Quem fez a melhor foto realista</button></div>
 <p class="dito" aria-live="polite"></p></div>
-<div class="fundo"><h4>Mais fundo</h4><details><summary>Qual foi o pedido usado?</summary><p>Uma raposa de cachecol amarelo num café, com chuva na janela. A cena foi sempre a mesma; só a frase do estilo mudou. Os textos completos estão na <a href="https://inematds.github.io/image-arena/">página da comparação</a>.</p></details><details><summary>O formato saiu como pedido?</summary><p>Em seis geradores, sim: imagem larga, 16:9. O Codex entregou nove imagens mais altas, em 3:2, e uma quase quadrada.</p></details><details><summary>Quem julgou as imagens?</summary><p>Foi o Claude, olhando uma imagem por estilo. É uma opinião, não uma nota. Por isso as 70 estão aqui para você discordar.</p></details></div>
+<div class="fundo"><h4>Mais fundo</h4><details><summary>Qual foi o pedido usado?</summary><p>Uma raposa de cachecol amarelo num café, com chuva na janela. A cena foi sempre a mesma; só a frase do estilo mudou. Os textos completos estão na <a href="https://inematds.github.io/image-arena/">página da comparação</a>.</p></details><details><summary>O formato saiu como pedido?</summary><p>Seis geradores entregaram imagem larga, muito perto do 16:9 pedido, que é o formato da TV. O Codex entregou nove imagens mais altas e uma quase quadrada.</p></details><details><summary>Quem julgou as imagens?</summary><p>Foi o Claude, olhando uma imagem por estilo. É uma opinião, não uma nota. Por isso as 70 estão aqui para você discordar.</p></details></div>
 <p class="analogia"><b>Como no dia a dia:</b> escolher um tatuador. Você não pergunta quem é o melhor. Você olha o que cada um já fez no estilo que você quer.</p>
 <p class="guarde"><span>Guarde isto</span> Olhe o seu estilo primeiro. Preço e tempo desempatam.</p>
 </article>
 
 <div class="lado"><h3>Os 7 geradores lado a lado</h3>
 <div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Gerador</th><th>Preço por imagem</th><th>Tempo típico</th><th>Combina com</th><th>Cuidado</th></tr></thead><tbody>
-<tr><th>Codex</th><td data-c="Preço por imagem">cota do plano</td><td data-c="Tempo típico">46,7 s</td><td data-c="Combina com">personagem com expressão</td><td data-c="Cuidado">não seguiu o formato 16:9</td></tr>
+<tr><th>Codex</th><td data-c="Preço por imagem">cota do plano</td><td data-c="Tempo típico">46,7 s</td><td data-c="Combina com">personagem com expressão</td><td data-c="Cuidado">não seguiu o formato de tela larga</td></tr>
 <tr><th>Agnes</th><td data-c="Preço por imagem">US$ 0</td><td data-c="Tempo típico">12,8 s</td><td data-c="Combina com">não gastar nada</td><td data-c="Cuidado">fundo de foto no recorte de papel</td></tr>
 <tr><th>Z-Image</th><td data-c="Preço por imagem">US$ 0,0040</td><td data-c="Tempo típico">8,6 s</td><td data-c="Combina com">pixel art e volume</td><td data-c="Cuidado">rua clara demais</td></tr>
 <tr><th>Muse Image 2.0</th><td data-c="Preço por imagem">US$ 0,0050</td><td data-c="Tempo típico">37,1 s</td><td data-c="Combina com">cena rica, com luz bonita</td><td data-c="Cuidado">acrescenta objetos</td></tr>
@@ -768,7 +769,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="kicker">Pegue o kit</p>
 <h2>Para testar a sua cena, cole este pedido na sua IA</h2>
 <ol class="tres">
-<li><p>Abra o Claude Code ou o Codex numa pasta sua.</p></li>
+<li><p>Abra o Claude Code ou o Codex no computador. São programas de IA que leem e criam arquivos numa pasta sua, com a sua licença.</p></li>
 <li><p>Cole o pedido. A IA lê o kit e explica o que ele faz e quanto pode custar.</p></li>
 <li><p>Conte a sua cena, veja a conta e diga sim. Depois, volte à <a href="#parte-3">parte 3</a> e compare com a nossa.</p></li>
 </ol>
@@ -807,7 +808,7 @@ Nunca mostre as minhas chaves na tela.</pre>
 <p class="kicker">Medido</p>
 <h2>O que saiu do teste de 29/12/2026</h2>
 <div class="numeros">
-<div class="numero"><b>70 de 70</b><span>imagens entregues. Duas precisaram de um segundo pedido.</span></div>
+<div class="numero"><b>70 de 70</b><span>imagens entregues. Duas precisaram de um segundo pedido, sem cobrança a mais.</span></div>
 <div class="numero"><b>US$ 0,42</b><span>foi o gasto com as 50 imagens do Kie: 84,4 créditos. O saldo confirmou o desconto.</span></div>
 <div class="numero"><b>5,5 s</b><span>foi o tempo típico do MiniMax, o mais rápido. O do Codex, o mais demorado, foi 46,7 s.</span></div>
 <div class="numero"><b>4 vezes</b><span>é a distância de preço entre o mais barato e o mais caro dos cinco do Kie.</span></div>

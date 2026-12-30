@@ -49,7 +49,7 @@ Conferência: `git check-ignore .env` → `.env`.
 Pedido para a IA:
 
 ```text
-Crie prompts.json com a chave "cena" (um personagem, um lugar, a luz e o enquadramento, em inglês, sem pedir texto na imagem) e a lista "estilos", cada um com id, nome em português e a frase do estilo em inglês. O estilo fala só de técnica, cor e luz. Cena + estilo tem de ficar abaixo de 1000 caracteres.
+Crie prompts.json com "titulo" (o nome da comparação, ex.: "O mesmo barco"), "cena_pt" (a cena em português, para a página), "cena" (um personagem, um lugar, a luz e o enquadramento, em inglês, sem pedir texto na imagem) e a lista "estilos", cada um com id, nome em português e a frase do estilo em inglês. O estilo fala só de técnica, cor e luz. Cena + estilo tem de ficar abaixo de 1000 caracteres.
 ```
 
 Conferência: `python3 -m json.tool prompts.json` mostra o arquivo sem erro.
@@ -57,7 +57,7 @@ Conferência: `python3 -m json.tool prompts.json` mostra o arquivo sem erro.
 ### Passo 3: escrever o gerador (🤖 ou cópia)
 
 ```text
-Crie gerar.py em Python, com urllib e Pillow. Para cada gerador e cada estilo: monte "estilo + cena", peça UMA imagem 16:9, meça do envio até o arquivo salvo e grave uma linha em medidas.jsonl na hora. Codex: rode "codex exec" numa pasta temporária, sem OPENAI_API_KEY no ambiente, e copie o arquivo original. Agnes e Kie: leia a chave do ambiente ou do .env e nunca a imprima. Kie: createTask, consulta a cada 1 segundo, baixe na hora e grave creditsConsumed. Desligue a reescrita automática do pedido onde houver a opção. Um gerador não espera o outro, mas dentro de cada um vai uma imagem por vez. Falha entra na tabela como falha, nunca trocada por outro gerador. Opções: --simular, --teste, --motor. Ponha um teto de créditos por rodada.
+Crie gerar.py em Python, com urllib e Pillow. Para cada gerador e cada estilo: monte "estilo + cena", peça UMA imagem 16:9, meça do envio até o arquivo salvo e grave uma linha em medidas.jsonl na hora. Codex: rode "codex exec" numa pasta temporária, sem OPENAI_API_KEY no ambiente, e copie o arquivo original. Agnes e Kie: leia a chave do ambiente ou do .env e nunca a imprima. Kie: createTask, consulta a cada 1 segundo, baixe na hora e grave creditsConsumed. Desligue a reescrita automática do pedido onde houver a opção. Um gerador não espera o outro, mas dentro de cada um vai uma imagem por vez. Falha entra na tabela como falha, nunca trocada por outro gerador. Pule, com aviso, o gerador sem chave ou sem o Codex instalado. Opções: --simular, --teste, --motor (aceita vários). Ponha um teto de créditos por rodada.
 ```
 
 Conferência: `python3 gerar.py --simular` mostra a conta e termina com `Nada foi gerado.`
@@ -67,6 +67,8 @@ Conferência: `python3 gerar.py --simular` mostra a conta e termina com `Nada fo
 ```bash
 python3 gerar.py --teste
 ```
+
+Para usar só alguns, repita a mesma opção nos três comandos, por exemplo `--motor codex,z-image`.
 
 Conferência: uma linha `ok` por gerador. Abra as imagens e olhe o tamanho: um gerador pode ignorar o 16:9.
 
@@ -80,12 +82,12 @@ Conferência: `grep -c '"ok": true' medidas.jsonl` → geradores × estilos. Se 
 
 ### Passo 6: olhar e escrever (🧠)
 
-Abra as imagens de um estilo por vez, em tamanho grande, e escreva em `notas.json` uma frase por gerador: o que acertou e o que errou. É opinião, e a página diz isso.
+Abra as imagens de um estilo por vez, em tamanho grande, e escreva em `notas.json` uma frase por gerador: o que acertou e o que errou. Copie a cena para `_cena`: sem isso, a página esconde as notas, para não misturar com as de outro teste. É opinião, e a página diz isso.
 
 ### Passo 7: montar a página (🤖 ou cópia, depois ⚙️)
 
 ```text
-Crie montar.py: leia medidas.jsonl (vale a última linha de cada gerador + estilo), calcule mediana, mínimo e máximo do tempo e o custo real, faça cópias JPEG grandes e pequenas, e monte index.html com a tabela, as imagens agrupadas por estilo e clique para ampliar. Mostre cada imagem inteira, sem cortar nem esticar. Faça também mosaico.jpg.
+Crie montar.py: leia medidas.jsonl (vale a última linha de cada gerador + estilo), calcule mediana, mínimo e máximo do tempo e o custo real, mostre a espera total quando houve um segundo pedido, faça cópias JPEG grandes e pequenas, e monte index.html com a tabela, as imagens agrupadas por estilo e clique para ampliar. Mostre cada imagem inteira, sem cortar nem esticar. Faça também mosaico.jpg.
 ```
 
 ```bash
@@ -101,6 +103,7 @@ Conferência: abra o `index.html` no computador e no celular.
 | Pedimos um tamanho exato ao Codex e a imagem voltou alterada | peça o arquivo original e meça o que veio |
 | O mosaico esticou as imagens de outro formato | encaixe com margem, sem esticar |
 | A primeira imagem de dois geradores levou de 41 a 61 s e as outras, de 5 a 18 s | use a mediana e mostre também o mínimo e o máximo |
+| O tempo escondia a espera do pedido que falhou | mostre também o total com a repetição |
 | O teto de créditos somava rodadas antigas | conte só a rodada atual |
 
 ## 6. Repetir quando mudar

@@ -18,7 +18,7 @@ Guia completo: **https://inematds.github.io/image-arena/guia/** · As 70 imagens
 
 | Gerador | Tempo típico | Preço por imagem | Cuidado |
 |---|---|---|---|
-| Codex | 46,7 s | cota da assinatura | não seguiu o formato 16:9 |
+| Codex | 46,7 s | cota da assinatura | não seguiu o formato 16:9 (tela larga) |
 | Agnes | 12,8 s | US$ 0 | fundo de foto no recorte de papel |
 | Z-Image (Kie) | 8,6 s | US$ 0,0040 | rua clara demais |
 | Muse Image 2.0 (Kie) | 37,1 s | US$ 0,0050 | acrescenta objetos |
@@ -26,7 +26,7 @@ Guia completo: **https://inematds.github.io/image-arena/guia/** · As 70 imagens
 | MiniMax H3 (Kie) | 5,5 s | US$ 0,0090 | às vezes deforma |
 | Seedream 5 Flash (Kie) | 18,1 s | US$ 0,0162 | o mais caro dos cinco |
 
-Tempo típico é a mediana de 10 imagens. É uma medição de um dia só, com uma imagem por estilo. A coluna "Cuidado" é opinião de quem olhou, não nota.
+Tempo típico é a mediana de 10 imagens, do pedido que deu certo até o arquivo salvo. Duas imagens precisaram de um segundo pedido e a espera total foi maior: 95,2 s no anime da Muse e 45,2 s na animação 3D do Seedream. Os cinco do Kie são os mais baratos para pedir uma imagem por vez. É uma medição de um dia só, com uma imagem por estilo. A coluna "Cuidado" é opinião de quem olhou, não nota.
 
 ## Peça para a sua IA
 
@@ -95,25 +95,29 @@ As chaves também podem vir do ambiente ou do arquivo apontado por `IMAGE_ARENA_
 ### Comandos
 
 ```bash
-python3 -m unittest discover testes      # 7 testes, sem gerar nem gastar
+python3 -m unittest discover testes      # 9 testes, sem gerar nem gastar
 mv medidas.jsonl medidas-raposa.jsonl    # guarda o exemplo e começa do zero
 python3 gerar.py --simular               # quantas imagens e quantos créditos
 python3 gerar.py --teste                 # 1 imagem por gerador
 python3 gerar.py                         # o resto; pula o que já está pronto
-python3 gerar.py --motor z-image         # só um gerador
+python3 gerar.py --motor codex,z-image   # só os que você escolher
 python3 montar.py                        # index.html, mosaico.jpg e resumo.json
 ```
 
-O teste `test_simular_nao_grava_nada` e o `test_pagina_tem_todas_as_imagens` conferem o exemplo da raposa: rode a suíte antes de trocar a cena.
+O `gerar.py` pula sozinho o gerador sem acesso (sem chave, ou sem o Codex instalado) e avisa. O Codex instalado entra por padrão e gasta a cota do seu plano: para deixá-lo de fora, use `--motor` nos três comandos.
+
+Para usar a sua cena, troque `titulo`, `cena`, `cena_pt` e `estilos` em `prompts.json`. A página usa o título novo e esconde as notas da raposa. Para mostrar as suas, copie a cena nova para `_cena` em `notas.json` e escreva a sua leitura.
+
+Os testes conferem também o exemplo da raposa: rode a suíte antes de trocar a cena.
 
 ### Arquivos
 
 | Arquivo | O que é |
 |---|---|
-| `prompts.json` | a cena e os estilos, em inglês |
+| `prompts.json` | o título da página, a cena e os estilos (o pedido vai em inglês) |
 | `gerar.py` | pede as imagens, mede tempo e créditos, com trava de 130 créditos por rodada |
 | `montar.py` | monta a página, o mosaico e o resumo |
-| `notas.json` | a leitura visual de cada gerador e as observações da tabela |
+| `notas.json` | a leitura visual de cada gerador e as observações; só aparece se `_cena` for igual à cena do `prompts.json` |
 | `medidas.jsonl` | uma linha por imagem; vale a última de cada par gerador + estilo |
 | `grande/`, `mini/` | cópias JPEG usadas pela página (os originais não vão para o repositório) |
 | `guia/` | o guia em PT, EN e ES |

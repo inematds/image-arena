@@ -2,13 +2,15 @@
 """Lê medidas.jsonl + imagens/ e monta index.html, mosaico.jpg e resumo.json.
 
 Sem a pasta imagens/ (ela não vai para o repositório), usa as cópias que já estão em grande/ e mini/."""
-import html, json, statistics as st
+import html, json, statistics as st, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 RAIZ = Path(__file__).resolve().parent
 P = json.loads((RAIZ / "prompts.json").read_text())
 NOTAS = json.loads((RAIZ / "notas.json").read_text()) if (RAIZ / "notas.json").exists() else {}
+if NOTAS.get("_cena") != P["cena"]:   # notas de outra cena não entram: a leitura das imagens é de quem olhou estas
+    NOTAS = {}
 USD = 0.005  # US$ por crédito do Kie (tabela oficial: 1 crédito = US$ 0,005)
 MOTORES = [("codex-nativo", "Codex", "image_gen via gpt-6.2-sol"), ("agnes", "Agnes", "agnes-image-2.1-flash"),
            ("z-image", "Z-Image", "Kie · z-image"), ("muse-2", "Muse Image 2.0", "Kie · muse/image-2-0"),
@@ -48,9 +50,16 @@ for mt, nome, modelo in MOTORES:
             im.save(RAIZ / "mini" / f"{mt}-{m['estilo']}.jpg", quality=80)
 (RAIZ / "resumo.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=1))
 
+if not resumo:
+    sys.exit("nenhuma imagem pronta em medidas.jsonl: rode o gerar.py primeiro")
 # mosaico único: linha = estilo, coluna = gerador
 W, H, T, L = 400, 225, 44, 210
-fonte = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
+def fonte(s):
+    try:
+        return ImageFont.truetype("DejaVuSans-Bold.ttf", s)
+    except OSError:
+        return ImageFont.load_default(s)
+
 o = Image.new("RGB", (L + W * len(resumo), T + H * len(P["estilos"])), "#0c0c10")
 d = ImageDraw.Draw(o)
 for c, r in enumerate(resumo):
@@ -65,16 +74,18 @@ for i, e in enumerate(P["estilos"]):
 o.save(RAIZ / "mosaico.jpg", quality=86)
 
 x = html.escape
+pl = lambda n, um, varios: f"{n} {um if n == 1 else varios}"
+tempo = lambda m: f"{br(m['segundos'])} s" + (f"; {br(m['segundos_total'])} s com a repetição" if m.get("tentativas", 1) > 1 else "")
 maxs = max(r["mediana"] for r in resumo)
 linhas = ""
 for r in resumo:
     custo = (f"<b>US$ {br(r['usd_img'], 4)}</b><small>{br(r['creditos'] / r['ok'], 2)} créditos</small>" if r["kie"] else
-             f"<b>Assinatura</b><small>cerca de {br(r['tokens'] / 1000, 0)} mil tokens da cota, quase tudo em cache</small>" if r["motor"] == "codex-nativo" else "<b>US$ 0</b><small>API gratuita</small>")
+             f"<b>Assinatura</b><small>cerca de {br(r['tokens'] / 1000, 0)} mil tokens registrados por imagem</small>" if r["motor"] == "codex-nativo" else "<b>US$ 0</b><small>API gratuita</small>")
     dez = f"US$ {br(r['usd_10'], 3)}" if r["kie"] else "—" if r["motor"] == "codex-nativo" else "US$ 0"
     linhas += (f"<tr><th scope=row>{x(r['nome'])}<small>{x(r['modelo'])}</small></th>"
                f"<td data-l='Tempo por imagem'><b>{br(r['mediana'])} s</b><i style='--p:{r['mediana'] / maxs * 100:.0f}%'></i></td>"
                f"<td data-l='Do mais rápido ao mais lento'>{br(r['min'])} a {br(r['max'])} s</td><td data-l='Custo por imagem'>{custo}</td><td data-l='Custo das 10'>{dez}</td><td data-l='Tamanho'>{' e '.join(r['tams'])}</td>"
-               f"<td data-l='Geradas'>{r['ok']} de {len(P['estilos'])}{'<small>1 pedido repetido</small>' if r['repeticoes'] == 1 else '<small>%d pedidos repetidos</small>' % r['repeticoes'] if r['repeticoes'] else ''}</td><td class=nota>{x(NOTAS.get(r['motor'], ''))}</td></tr>")
+               f"<td data-l='Geradas'>{r['ok']} de {len(P['estilos'])}{'<small>1 pedido repetido</small>' if r['repeticoes'] == 1 else '<small>%d pedidos repetidos</small>' % r['repeticoes'] if r['repeticoes'] else ''}</td>{'<td class=nota>' + x(NOTAS.get(r['motor'], '')) + '</td>' if NOTAS else ''}</tr>")
 secoes = ""
 for e in P["estilos"]:
     figs = ""
@@ -84,15 +95,16 @@ for e in P["estilos"]:
             n = f"{r['motor']}-{e['id']}.jpg"
             figs += (f"<figure><button data-g='grande/{n}' data-t='{x(r['nome'])} · {x(e['nome'])} · {br(m['segundos'])} s'>"
                      f"<img src='mini/{n}' alt='{x(e['nome'])} gerada por {x(r['nome'])}' loading=lazy width=640 height=360></button>"
-                     f"<figcaption>{x(r['nome'])}<span>{br(m['segundos'])} s</span></figcaption></figure>")
+                     f"<figcaption>{x(r['nome'])}<span>{tempo(m)}</span></figcaption></figure>")
         else:
             figs += f"<figure class=falha><div>Não gerou</div><figcaption>{x(r['nome'])}</figcaption></figure>"
-    secoes += f"<section><h3>{x(e['nome'])}</h3><div class=grade>{figs}</div><details><summary>Prompt deste estilo</summary><p lang=en>{x(e['en'] + ' ' + P['cena'])}</p></details></section>"
+    secoes += f"<section><h3>{x(e['nome'])}</h3><div class=grade>{figs}</div><details><summary>Pedido deste estilo (prompt, em inglês)</summary><p lang=en>{x(e['en'] + ' ' + P['cena'])}</p></details></section>"
 
+titulo = f"{P['titulo']} em {pl(len(resumo), 'gerador', 'geradores')} e {pl(len(P['estilos']), 'estilo', 'estilos')}"
 total = sum(r["ok"] for r in resumo)
 obs = "".join(f"<li>{x(t)}</li>" for t in NOTAS.get("_observacoes", []))
 (RAIZ / "index.html").write_text(f"""<!doctype html><html lang=pt-BR><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Image Arena: 7 geradores, 10 estilos</title>
+<title>Image Arena: {x(titulo)}</title>
 <link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;800&display=swap" rel=stylesheet>
 <style>
 :root{{--bg:#0c0c10;--painel:#15151b;--line:#2a2a33;--ink:#f4f4f5;--mut:#a9a9b4;--marca:#FACC15}}
@@ -113,9 +125,9 @@ dialog{{border:0;padding:0;background:transparent;max-width:96vw;color:var(--ink
 .barra{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px}}.barra button{{background:var(--marca);color:#1a1206;border:0;border-radius:10px;padding:8px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}}
 </style></head><body><main>
 <nav class=topo><a href="https://inema.club">INEMA.CLUB</a><a href="guia/">Guia: qual gerador usar</a><a href="https://github.com/inematds/image-arena">GitHub</a></nav>
-<h1>A mesma raposa em 7 geradores e 10 estilos</h1>
-<p class=sub>{total} imagens. Em cada estilo, todos receberam o mesmo prompt e o pedido de 16:9. A reescrita automática foi desligada onde havia a opção (Flux e MiniMax). Cena: {x(P['cena_pt'])}</p>
-<h2>Tempo e custo</h2><div class=rola><table><thead><tr><th>Gerador<th>Tempo por imagem (mediana)<th>Do mais rápido ao mais lento<th>Custo por imagem<th>Custo das 10<th>Tamanho<th>Geradas<th>O que vi nas imagens</tr></thead><tbody>{linhas}</tbody></table></div>
+<h1>{x(titulo)}</h1>
+<p class=sub>{total} imagens. Em cada estilo, todos receberam o mesmo pedido, em formato 16:9 (tela larga). A reescrita automática do texto foi desligada nos geradores que têm essa opção. Cena: {x(P['cena_pt'])}</p>
+<h2>Tempo e custo</h2><div class=rola><table><thead><tr><th>Gerador<th>Tempo por imagem (mediana)<th>Do mais rápido ao mais lento<th>Custo por imagem<th>Custo das 10<th>Tamanho<th>Geradas{'<th>O que vi nas imagens' if NOTAS else ''}</tr></thead><tbody>{linhas}</tbody></table></div>
 <ul>{obs}</ul>
 <h2>Mosaico</h2><p class=sub>Clique em uma imagem para ampliar. As setas do teclado passam para a próxima.</p>{secoes}
 </main><dialog><img alt=""><div class=barra><span></span><div><button data-d=-1>Anterior</button> <button data-d=1>Próxima</button> <button data-f>Fechar</button></div></div></dialog>

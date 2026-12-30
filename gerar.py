@@ -4,14 +4,16 @@
   python3 gerar.py --simular         mostra quantas imagens e quantos créditos, sem gerar nada
   python3 gerar.py --teste           1 imagem por gerador (valida chaves, download e medição)
   python3 gerar.py                   o resto (pula o que já está pronto em medidas.jsonl)
-  python3 gerar.py --motor agnes     só um gerador
+  python3 gerar.py --motor agnes     só um gerador, ou vários: --motor codex,z-image
+
+Gerador sem acesso (falta a chave ou o Codex instalado) é pulado, com aviso.
 
 Chaves: KIE_API_KEY e AGNES_API_KEY no ambiente, num .env nesta pasta ou no arquivo apontado por IMAGE_ARENA_ENV.
 O Codex usa a assinatura (codex login), sem chave.
 
 Os 7 geradores correm em paralelo entre si; dentro de cada um é uma imagem por vez, para o tempo ser comparável.
 """
-import argparse, io, json, os, re, struct, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
+import argparse, io, json, os, shutil, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
 from pathlib import Path
 from PIL import Image
 
@@ -43,6 +45,17 @@ def chave(nome):
                 if l.startswith(nome + "="):
                     return l.split("=", 1)[1].strip().strip("'\"")
     raise RuntimeError(f"chave {nome} não encontrada: ponha no ambiente ou no arquivo .env")
+
+
+def falta(motor):
+    """O que falta para usar este gerador, ou '' se está tudo certo."""
+    if motor == "codex-nativo":
+        return "" if shutil.which("codex") else "o Codex não está instalado"
+    nome = "AGNES_API_KEY" if motor == "agnes" else "KIE_API_KEY"
+    try:
+        return "" if chave(nome) else f"{nome} vazia"
+    except RuntimeError:
+        return f"falta a chave {nome}"
 
 
 def http(url, corpo=None, token=None, timeout=60):
@@ -180,12 +193,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--teste", action="store_true")
     ap.add_argument("--simular", action="store_true", help="mostra a conta e sai, sem gerar")
-    ap.add_argument("--motor", help="só este gerador")
+    ap.add_argument("--motor", help="só este gerador, ou vários separados por vírgula")
     ap.add_argument("--refazer", action="store_true", help="gera de novo o que já está pronto (vale a última medida)")
     a = ap.parse_args()
-    MOTORES = [m for m in ("codex-nativo", "agnes", *KIE) if a.motor in (None, m)]
+    todos = ["codex-nativo", "agnes", *KIE]
+    pedidos = ["codex-nativo" if m.strip() == "codex" else m.strip() for m in a.motor.split(",")] if a.motor else todos
+    if set(pedidos) - set(todos):
+        sys.exit(f"gerador desconhecido: {', '.join(sorted(set(pedidos) - set(todos)))}. Opções: codex, agnes, {', '.join(KIE)}")
+    MOTORES = []
+    for m in pedidos:
+        motivo = falta(m)
+        if motivo:
+            print(f"pulando {m}: {motivo}")
+        else:
+            MOTORES.append(m)
     if not MOTORES:
-        sys.exit(f"gerador desconhecido: {a.motor}. Opções: codex-nativo, agnes, {', '.join(KIE)}")
+        sys.exit("nenhum gerador disponível: instale o Codex ou ponha uma chave no .env")
     prontos = {(m["motor"], m["estilo"]) for m in lidas() if m["ok"] and not a.refazer}
     estilos = P["estilos"][:1] if a.teste else P["estilos"]
 
@@ -195,7 +218,7 @@ def main():
             n = sum((mt, e["id"]) not in prontos for e in estilos)
             cred = n * PRECO.get(mt, 0)
             total += cred
-            print(f"{mt:17} {n:3} imagem(ns)  " + (f"{cred:6.2f} créditos (US$ {cred * 0.005:.3f})" if mt in KIE else "sem crédito do Kie"))
+            print(f"{mt:17} {n:3} imagem(ns)  " + (f"{cred:6.2f} créditos (US$ {cred * 0.005:.3f})" if mt in KIE else "não usa crédito do Kie" + ("; gasta cota do plano" if mt == "codex-nativo" else "")))
         print(f"total no Kie: {total:.2f} créditos (US$ {total * 0.005:.3f}). Nada foi gerado.")
         return
 
