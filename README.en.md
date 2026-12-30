@@ -86,8 +86,8 @@ cd image-arena
 Create a `.env` file in the folder (it is already in `.gitignore`) with only the keys you have:
 
 ```bash
-KIE_API_KEY=sua-chave
-AGNES_API_KEY=sua-chave
+KIE_API_KEY=your-key
+AGNES_API_KEY=your-key
 ```
 
 The keys can also come from the environment or from the file pointed to by `IMAGE_ARENA_ENV`.
