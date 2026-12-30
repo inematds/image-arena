@@ -96,7 +96,7 @@ for r in resumo:
     dez = f"US$ {br(r['usd_10'], 3)}" if r["kie"] else "—" if r["motor"] == "codex-nativo" else "US$ 0"
     linhas += (f"<tr><th scope=row>{x(r['nome'])}<small>{x(r['modelo'])}</small></th>"
                f"<td data-l='Tempo do pedido que deu certo'><b>{br(r['mediana'])} s</b><i style='--p:{r['mediana'] / maxs * 100:.0f}%'></i></td>"
-               f"<td data-l='Pedido mais rápido e mais lento'>{br(r['min'])} a {br(r['max'])} s</td><td data-l='Custo por imagem'>{custo}</td><td data-l='Custo total'>{dez}</td><td data-l='Tamanho'>{' e '.join(r['tams'])}</td>"
+               f"<td data-l='Menor e maior tempo do pedido que deu certo'>{br(r['min'])} a {br(r['max'])} s</td><td data-l='Custo por imagem'>{custo}</td><td data-l='Custo total'>{dez}</td><td data-l='Tamanho'>{' e '.join(r['tams'])}</td>"
                f"<td data-l='Geradas'>{r['ok']} de {len(P['estilos'])}{'<small>1 pedido repetido</small>' if r['repeticoes'] == 1 else '<small>%d pedidos repetidos</small>' % r['repeticoes'] if r['repeticoes'] else ''}</td>{'<td class=nota>' + x(NOTAS.get(r['motor'], '')) + '</td>' if NOTAS else ''}</tr>")
 secoes = ""
 for e in P["estilos"]:
@@ -139,7 +139,7 @@ dialog{{border:0;padding:0;background:transparent;max-width:96vw;color:var(--ink
 <nav class=topo><a href="https://inema.club">INEMA.CLUB</a><a href="guia/">Guia: qual gerador usar</a><a href="https://github.com/inematds/image-arena">GitHub</a></nav>
 <h1>{x(titulo)}</h1>
 <p class=sub>{total} imagens. Em cada estilo, todos receberam o mesmo pedido, em formato 16:9 (tela larga). A reescrita automática do texto foi desligada nos geradores que têm essa opção. Cena: {x(P['cena_pt'])}</p>
-<h2>Tempo e custo</h2><div class=rola><table><thead><tr><th>Gerador<th>Tempo do pedido que deu certo (mediana)<th>Pedido mais rápido e mais lento<th>Custo por imagem<th>Custo total<th>Tamanho<th>Geradas{'<th>O que vi nas imagens' if NOTAS else ''}</tr></thead><tbody>{linhas}</tbody></table></div>
+<h2>Tempo e custo</h2><div class=rola><table><thead><tr><th>Gerador<th>Tempo do pedido que deu certo (mediana)<th>Menor e maior tempo do pedido que deu certo<th>Custo por imagem<th>Custo total<th>Tamanho<th>Geradas{'<th>O que vi nas imagens' if NOTAS else ''}</tr></thead><tbody>{linhas}</tbody></table></div>
 <ul>{obs}</ul>
 <h2>Mosaico</h2><p class=sub>Clique em uma imagem para ampliar. As setas do teclado passam para a próxima.</p>{secoes}
 </main><dialog><img alt=""><div class=barra><span></span><div><button data-d=-1>Anterior</button> <button data-d=1>Próxima</button> <button data-f>Fechar</button></div></div></dialog>
