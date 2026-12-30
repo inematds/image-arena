@@ -628,9 +628,9 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 <div class="faca-cab"><p class="kicker">Como fazer</p>
 <h4 class="faca-t">Meça o tempo com a sua internet</h4></div>
-<ol class="faz"><li><div><h5>Você pede à IA</h5><p>“Rode o teste do Image Arena com uma imagem por gerador e me mostre o tempo de cada um.”</p></div><div><h5>Aparece</h5><p>Uma linha por imagem, com o nome do gerador, o estilo e os segundos. Exemplo real: <code>ok    z-image 01-foto 7.9s 0.8</code>. O último número são os créditos.</p></div><div><h5>Se der errado</h5><p>Se aparecer <code>FALHA</code>, leia o fim da linha. <code>chave KIE_API_KEY não encontrada</code> quer dizer que falta a sua chave do Kie.</p></div></li></ol>
+<ol class="faz"><li><div><h5>Você pede à IA</h5><p>“Rode o teste do Image Arena com uma imagem por gerador e me mostre o tempo de cada um.”</p></div><div><h5>Aparece</h5><p>Uma linha por imagem, com o nome do gerador, o estilo e os segundos. Exemplo real: <code>ok    z-image 01-foto 7.9s 0.8</code>. O último número são os créditos.</p></div><div><h5>Se der errado</h5><p>Se aparecer <code>pulando z-image: falta a chave KIE_API_KEY</code>, a sua chave do Kie não foi encontrada e o gerador ficou de fora. Se aparecer <code>FALHA</code>, a imagem não saiu: o motivo está no fim da linha.</p></div></li></ol>
 <div class="quiz"><h4>Confira se ficou claro</h4>
-<p>Beto vai pedir 30 imagens de uma vez ao MiniMax. A primeira levou 40 segundos. O que ele faz?</p>
+<p>Beto vai pedir 30 imagens seguidas ao MiniMax. A primeira levou 40 segundos. O que ele faz?</p>
 <div class="ops"><button type="button" data-q="A demora foi só no começo. Da terceira em diante, foram cerca de 5 segundos.">Troca de gerador agora</button><button type="button" data-q="Pedir de novo gasta crédito outra vez e não acelera a fila.">Cancela e pede de novo</button><button type="button" data-q="ok|Certo. No teste, as duas primeiras demoraram e as outras saíram em cerca de 5 segundos.">Espera sair a terceira</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4><details><summary>Por que a primeira demorou?</summary><p>O teste não mostra a causa. O mais provável é a fila do serviço ou o modelo sendo carregado. O tempo muda conforme o dia e a hora.</p></details><details><summary>Como o tempo foi medido?</summary><p>Do envio do pedido que deu certo até o arquivo salvo, com uma imagem por vez em cada gerador. Duas imagens precisaram de um segundo pedido, e aí a espera foi maior: 95 segundos no anime da Muse e 45 na animação 3D do Seedream.</p></details><details><summary>O tempo do Codex é justo?</summary><p>Ele inclui o trabalho da IA que recebe o pedido e guarda o arquivo. Nove das dez rodaram junto com outra fila do próprio Codex. Três rodaram sozinhas, duas delas imagens de teste fora da comparação, e levaram de 47 a 59 segundos.</p></details></div>
@@ -809,7 +809,7 @@ Nunca mostre as minhas chaves na tela.</pre>
 <h2>O que saiu do teste de 29/12/2026</h2>
 <div class="numeros">
 <div class="numero"><b>70 de 70</b><span>imagens entregues. Duas precisaram de um segundo pedido, sem cobrança a mais.</span></div>
-<div class="numero"><b>US$ 0,42</b><span>foi o gasto com as 50 imagens do Kie: 84,4 créditos. O saldo confirmou o desconto.</span></div>
+<div class="numero"><b>US$ 0,42</b><span>foi o gasto com as 50 imagens do Kie: 84,4 créditos. O saldo confirmou a cobrança.</span></div>
 <div class="numero"><b>5,5 s</b><span>foi o tempo típico do MiniMax, o mais rápido, contando o pedido que deu certo. O do Codex, o mais demorado, foi 46,7 s.</span></div>
 <div class="numero"><b>4 vezes</b><span>é a distância de preço entre o mais barato e o mais caro dos cinco do Kie.</span></div>
 </div>

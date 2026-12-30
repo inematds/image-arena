@@ -18,7 +18,7 @@ Guía completa: **https://inematds.github.io/image-arena/guia/es/** · Las 70 im
 
 | Generador | Tiempo del pedido que funcionó | Precio por imagen | Cuidado |
 |---|---|---|---|
-| Codex | 46,7 s | cuota de la suscripción | no respetó el formato 16:9 (pantalla ancha) |
+| Codex | 46,7 s | límite de uso de la suscripción | no respetó el formato 16:9 (pantalla ancha) |
 | Agnes | 12,8 s | US$ 0 | fondo fotográfico en el recorte de papel |
 | Z-Image (Kie) | 8,6 s | US$ 0,0040 | calle demasiado clara |
 | Muse Image 2.0 (Kie) | 37,1 s | US$ 0,0050 | agrega objetos |
